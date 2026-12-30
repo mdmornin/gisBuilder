@@ -1,4 +1,8 @@
-"""Pack layers, outlines, county groups and the case study into report.html, one self-contained page."""
+"""Pack layers, outlines, county groups and the case study into report.html, one self-contained page.
+
+    python gisbuilder/build_report.py          full build, needs every download
+    python gisbuilder/build_report.py text     keeps the county data already in report.html and refreshes the news, Reddit and old-newspaper results
+"""
 import json
 import sys
 from pathlib import Path
@@ -73,9 +77,14 @@ def pack():
             "pay": pay, "case": json.loads(read("data/casestudy.json"))}
 
 
+def text_only():
+    """The data already inside report.html, with the text results replaced. Needs only the two overdose files from fetch.py."""
+    s = read("report.html"); m = "const D = "; D, _ = json.JSONDecoder().raw_decode(s, s.index(m) + len(m)); D["text"] = json.loads(read("data/text_state.json")); return D
+
+
 if __name__ == "__main__":
     from findings import fill
-    D = pack(); body = fill(read("report/body.html"), D)
+    D = text_only() if "text" in sys.argv[1:] else pack(); body = fill(read("report/body.html"), D)
     js = "".join(read(f"report/{n}.js") for n in ("core", "atlas", "lab", "split", "mediate", "talk", "story", "game", "main")).replace("/*__DATA__*/null", json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     html = f"""<!doctype html>
 <html lang="en">

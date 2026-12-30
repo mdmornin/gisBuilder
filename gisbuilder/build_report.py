@@ -52,6 +52,15 @@ def outlines(ids):
     return {"arcs": arcs, "counties": out, "border": border, "grid": GRID}
 
 
+def regions(ids):
+    """NSDUH survey region of each county, as a plain number. Kept in the repository because the SAMHSA file has to be saved by hand."""
+    f = ROOT / "data/reference/nsduh_region_ids.json"
+    if (RAW / "nsduh/2023-substate-shapefile-metadata.zip").exists():
+        x = nsduh_crosswalk().sort_values("w").drop_duplicates("fips", keep="last").set_index("fips").region.reindex(ids)
+        f.write_text(json.dumps(dict(zip(ids, pd.factorize(x)[0].tolist())), separators=(",", ":")), encoding="utf-8")
+    return list(map(json.loads(f.read_text(encoding="utf-8")).get, ids))
+
+
 def pack():
     d = pd.read_csv(ROOT / "data/layers.csv", dtype={"fips": str, "st": str}).set_index("fips"); cat = load_catalog(); layers = []
     for r in cat.itertuples():
@@ -65,13 +74,12 @@ def pack():
               "inc": ints(inc / 1000, 1, "Median household income, $1000s of 2023 dollars", "Census SAIPE, after inflation", [30, 40, 50, 60, 70, 85, 110]),
               "hv": ints(zv / 1000, 1, "Typical home value, $1000s of 2023 dollars", "Zillow, after inflation", [50, 100, 150, 200, 300, 450, 800])}
     ty, names = json.loads(read("data/types.json")), json.loads(read("data/reference/type_labels.json")); at = {f: i for i, f in enumerate(ty["fips"])}
-    x = nsduh_crosswalk().sort_values("w").drop_duplicates("fips", keep="last").set_index("fips").region.reindex(d.index)
     t = incentive(); j = jobs(1980)[""]; nat = (industry_shares(1980).mul(j, axis=0).sum() / 100)
     pay = [{"name": r.industry, "pct": int(r.incentive_pct), "jobs": int(nat[r.industry]), "assumed": r.basis == "assumed"} for r in t.itertuples()]
     return {"fips": d.index.tolist(), "names": d.name.tolist(), "states": sorted(d.state.unique()), "state": [sorted(d.state.unique()).index(s) for s in d.state],
             "pop": [None if np.isnan(p) else int(p) for p in d["pop"]], "layers": layers, "geo": outlines(d.index.tolist()),
             "series": series, "text": json.loads((ROOT / "data/text_state.json").read_text(encoding="utf-8")) if (ROOT / "data/text_state.json").exists() else None,
-            "region": pd.factorize(x)[0].tolist(),
+            "region": regions(d.index.tolist()),
             "types": {"names": names, "profiles": ty["profiles"], "label": [ty["label"][at[f]] if f in at else None for f in d.index], "inputs": ty["inputs"],
                       "xy": [[int(round(c * 1000)) for c in ty["xy"][at[f]]] if f in at else None for f in d.index]},
             "pay": pay, "case": json.loads(read("data/casestudy.json"))}
@@ -92,7 +100,7 @@ if __name__ == "__main__":
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>County Atlas: Work, Drugs and Health</title>
-<meta name="description" content="An interactive atlas of 76 county measures, with a case study of factory piece-rate pay and methamphetamine.">
+<meta name="description" content="An interactive atlas of {len(D["layers"])} county measures, with a case study of factory piece-rate pay and methamphetamine.">
 <style>
 {read("report/report.css")}</style>
 </head>

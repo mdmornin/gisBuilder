@@ -45,6 +45,16 @@ TRENDS = {
 TRENDS["text/outlets.json.gz"] = "https://raw.githubusercontent.com/wm-newslab/3DLNews/main/resources/usa_2016_2024_pu5e.json.gz"
 TRENDS["text/county_tweets.zip"] = "https://zenodo.org/api/records/4895623/files/csv.zip/content"
 SOURCES.update(TRENDS)
+SOURCES.update({  # social determinants, see sdoh.py. acs_towns/ also keeps Connecticut towns, to rebuild its counties
+    "sdoh/mobility.csv": "https://opportunityinsights.org/wp-content/uploads/2018/10/county_outcomes_simple.csv",
+    "sdoh/life_by_income.csv": "https://opportunityinsights.org/wp-content/uploads/2018/04/health_ineq_online_table_11.csv",
+    "sdoh/opioid_rx_2012.html": "https://archive.cdc.gov/www_cdc_gov/drugoverdose/rxrate-maps/county2012.html",
+    "sdoh/opioid_rx_2023.csv": "https://midb.uspatial.umn.edu/hcdp/dataset/ba31d987-f833-4cee-bafa-230fb17d4196/resource/db5e2473-fdc6-4a13-974c-70351f9a7f4f/download/dispensingopioid_counties_2023.csv",
+    "sdoh/hud_assisted_2023.xlsx": "https://www.huduser.gov/portal/datasets/pictures/files/COUNTY_2023_2020census.xlsx",
+    "sdoh/svi_2022.csv": "https://svi.cdc.gov/Documents/Data/2022/csv/states_counties/SVI_2022_US_county.csv",
+    "geo/ct_towns.txt": "https://www2.census.gov/geo/docs/reference/codes2020/cousub/st09_ct_cousub2020.txt",
+    **{f"acs_towns/{t}.dat": ACS.format(t) for t in ("b05002", "b07003", "b11001", "b12001", "b19054", "b19082", "b21001", "b22010", "b23001", "b25002", "b25004", "b25014", "b25024", "b25034", "b25044", "c17002", "c24010", "c27007")},
+})
 BY_HAND = ["wonder/stimulants.csv", "wonder/synthetic_opioids.csv", "nsduh/2023-substate-shapefile-metadata.zip", "bls_mlr1982/art3full.pdf"]
 
 
@@ -59,16 +69,24 @@ def get(item):
     with urllib.request.urlopen(req, timeout=600) as r, open(tmp, "wb") as f:
         head = True
         for line in r:  # ACS files hold every geography; keep the header and the county rows
-            if not name.startswith("acs/") or head or line.startswith(b"0500000US"):
+            if not name.startswith("acs") or head or line.startswith((b"0500000US", b"0600000US09") if name.startswith("acs_towns/") else b"0500000US"):
                 f.write(line)
             head = False
     tmp.replace(out)
     return f"fetched  {name} ({out.stat().st_size / 1e6:.1f} MB)"
 
 
+def attempt(item):
+    """One refused download should not stop the rest."""
+    try:
+        return get(item)
+    except Exception as e:
+        return f"FAILED   {item[0]}: {e}"
+
+
 if __name__ == "__main__":
     with ThreadPoolExecutor(6) as ex:
-        for msg in ex.map(get, SOURCES.items()):
+        for msg in ex.map(attempt, SOURCES.items()):
             print(msg)
     for n in BY_HAND:
         print("present " if (RAW / n).exists() else "MISSING ", n, "" if (RAW / n).exists() else "(see README)")

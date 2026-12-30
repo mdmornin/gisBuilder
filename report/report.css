@@ -89,7 +89,8 @@ th:first-child, td:first-child { text-align: left; }
 @keyframes capin { from { opacity: 0; transform: translateY(8px); } }
 .chipbtn i.dot { width: 9px; height: 9px; } .chipbtn.go { color: var(--ink); font-weight: 600; } .chipbtn:focus-visible, .zoom button:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
 .grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-right: 14px; font-size: 13px; color: var(--muted); }
-select, input[type="search"], input[type="number"] { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); max-width: 100%; }
+select, input[type="search"], input[type="number"] { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); max-width: 100%; min-width: 0; }
+label { max-width: 100%; }
 select:focus-visible, input:focus-visible, button:focus-visible, canvas:focus-visible, summary:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
 .chipbtn[aria-pressed="true"] { background: var(--s1); color: #fff; border-color: var(--s1); }
 .chipbtn.go { background: var(--ink); color: var(--page); border-color: var(--ink); font-weight: 600; }

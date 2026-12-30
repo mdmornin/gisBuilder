@@ -3,9 +3,10 @@ keeps articles from newspapers and stations tied to a single state, and saves to
 
     python gisbuilder/news.py          about 10 files a month, 2016-2025 (8 GB of traffic, 25 MB kept)
 """
-import collections, gzip, html, io, json, re, sys, zipfile
+import collections, gzip, html, io, json, pickle, re, sys, time, zipfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 import numpy as np
@@ -30,25 +31,34 @@ def outlets():
 
 
 DOM = None
+FILES = RAW / "text/news_files"
 
 
 def one(stamp):
+    """Local stories in one 15-minute file. Finished files are kept, so running the script again fetches only what failed."""
     global DOM
+    f = FILES / f"{stamp}.pkl"
+    if f.exists():
+        out = pickle.loads(f.read_bytes()); return stamp, len(out), out
     DOM = DOM or outlets(); out = []
-    try:
-        z = zipfile.ZipFile(io.BytesIO(urlopen(Request(f"https://data.gdeltproject.org/gdeltv2/{stamp}.gkg.csv.zip", headers={"User-Agent": "gisBuilder/0.1 research"}), timeout=60).read()))
-    except Exception as e:
-        return stamp, str(e)[:60], []
+    for t in range(4):
+        try:
+            z = zipfile.ZipFile(io.BytesIO(urlopen(Request(f"https://data.gdeltproject.org/gdeltv2/{stamp}.gkg.csv.zip", headers={"User-Agent": "gisBuilder/0.1 research"}), timeout=60).read())); break
+        except Exception as e:
+            err = str(e)[:60]
+            if t == 3 or isinstance(e, HTTPError) and e.code == 404: return stamp, err, []  # 404: GDELT never published that file
+            time.sleep(10 * (t + 1))
     for line in z.read(z.namelist()[0]).decode("utf-8", "replace").splitlines():
         r = line.split("\t")
         if len(r) < 27 or (st := DOM.get(r[3].lower())) is None:
             continue
         th = set(r[7].split(";")); t = r[15].split(","); m = re.search(r"<PAGE_TITLE>(.*?)</PAGE_TITLE>", r[26])
         out.append((stamp[:8], r[3].lower(), st, f"US{st}" in r[9], float(t[0]), float(t[1]), float(t[2]), int(float(t[6])) if len(t) > 6 else 0, html.unescape(m[1]) if m else "", *(any(k in th for k in v) for v in THEMES.values())))
-    return stamp, len(out), out
+    tmp = f.with_suffix(".part"); tmp.write_bytes(pickle.dumps(out)); tmp.replace(f); return stamp, len(out), out
 
 
 if __name__ == "__main__":
+    FILES.mkdir(parents=True, exist_ok=True)
     per = int(sys.argv[1]) if len(sys.argv) > 1 else 10; g = np.random.default_rng(11); stamps = []
     for y in range(2016, 2026):
         for m in range(1, 13):
@@ -60,4 +70,4 @@ if __name__ == "__main__":
             rows += r; bad += [] if r else [(s, n)]
             if i % 200 == 199: print(i + 1, len(rows), len(bad), flush=True)
     d = pd.DataFrame(rows, columns=["date", "domain", "state", "local", "tone", "pos", "neg", "words", "title", *THEMES]); d.to_csv(RAW / "text/news.csv.gz", index=False)
-    print(len(d), "articles;", d.domain.nunique(), "outlets; missing files", len(bad), bad[:4]); print(d.groupby("state").size().sort_values().head(8).to_dict())
+    print(len(d), "articles;", d.domain.nunique(), "outlets; missing files", len(bad), bad); print(d.groupby("state").size().sort_values().head(8).to_dict())

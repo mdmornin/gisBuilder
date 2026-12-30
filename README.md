@@ -6,8 +6,11 @@ A platform for overlaying US county data on one map and testing how measures rel
 
 The first case study asks whether places built on factory piece-rate pay have more methamphetamine use today. At the county level there is little sign of it. The link seen in raw data nearly disappears when counties are compared with others in the same state. This does not rule out an effect on individual workers.
 
+The class study asks who dies of an overdose. In 2023, people ages 25 to 64 without a college degree died at 7.9 times the rate of graduates, up from 3.7 times in 2006.
+
 ## What the report does
 
+- **Class and overdose deaths:** 20 years of US death certificates by schooling, race and job, next to county income, drug use and upward mobility.
 - **Atlas:** any measure, or two at once, on a zoomable county map that also rearranges into population bubbles or a UMAP similarity map. It has a guided tour and plays overdose deaths, unemployment, real income and home values year by year.
 - **Correlation lab:** any two measures, with optional controls, within-state comparison and intervals from resampling states.
 - **Split the country:** overdose deaths since 1999 for the lowest and highest fifth of counties on any measure.
@@ -40,12 +43,17 @@ The mediator, moderator and text steps are separate:
 .venv/Scripts/python gisbuilder/reddit.py           # reads titles only from a public archive
 .venv/Scripts/python gisbuilder/tweets.py
 .venv/Scripts/python gisbuilder/text_scores.py
+.venv/Scripts/python gisbuilder/mortality.py        # death certificates and Census microdata: 13 GB, needs unzip, about 10 minutes
+.venv/Scripts/python gisbuilder/class_deaths.py     # data/class.json
+.venv/Scripts/python tests/test_class.py            # checks the death counts against a published study
 .venv/Scripts/python tests/test_mediation.py
 .venv/Scripts/python tests/test_moderation.py
 .venv/Scripts/python gisbuilder/reel.py             # the vertical video in media/ (uses Windows fonts)
 ```
 
 To change only the page, edit `report/` and rerun `build_report.py`. That step still needs the downloads.
+
+To refresh only the news, Reddit and old-newspaper results, run `text_scores.py` and then `build_report.py text`. It reuses the county data already in `report.html`, so it needs only the text downloads, the county outlines and the two overdose files. The news and Reddit scripts keep finished files, so running them again fetches only what failed.
 
 ### Files to save by hand
 
@@ -59,7 +67,9 @@ To change only the page, edit `report/` and rerun `build_report.py`. That step s
 
 **Quick way:** put a CSV with a `fips` column (five-digit county codes) and number columns in `data/user/`, then rerun `build_layers.py` and `build_report.py`. The columns appear under "My layers".
 
-**Permanent way:** add a row to `catalog.csv`. `source` names an adapter in `gisbuilder/sources.py`, `field` is the column it should return, `scale` multiplies the value, and `kind` says whether it is survey, model, records or derived. A new source needs one new function there that returns values indexed by county code.
+**Permanent way:** add a row to `catalog.csv`. `source` names an adapter in `gisbuilder/sources.py`, `field` is the column it should return, `scale` multiplies the value, and `kind` says whether it is survey, model, records or derived. A new source needs one new function there that returns values indexed by county code. The social determinants that need more than a column lookup are in `gisbuilder/sdoh.py`.
+
+Without the files saved by hand, run `build_layers.py --new`. It adds only the layers `data/layers.csv` lacks and leaves the rest alone. `tests/test_sdoh.py` checks the social measures against national totals.
 
 Counties follow the 2017 boundaries. `common.fips()` converts older and newer codes.
 
@@ -68,9 +78,9 @@ Counties follow the 2017 boundaries. `common.fips()` converts older and newer co
 <!--SOURCES-->
 | Source | Used for |
 |---|---|
-| [County Health Rankings 2025](https://www.countyhealthrankings.org/) | Income, poverty, housing, health behaviors, life expectancy |
-| [CDC PLACES](https://www.cdc.gov/places/) | Modelled disease and mental health estimates |
-| [Census ACS 2019–23](https://www.census.gov/programs-surveys/acs) | Occupations, education, labor force |
+| [County Health Rankings 2025](https://www.countyhealthrankings.org/) | Income, poverty, schools, neighborhoods, access to care, health behaviors, life expectancy |
+| [CDC PLACES](https://www.cdc.gov/places/) | Modelled disease, mental health, housing insecurity and transport estimates |
+| [Census ACS 2019–23](https://www.census.gov/programs-surveys/acs) | Occupations, education, labor force, wealth, poverty, housing, family, Medicaid |
 | [CDC WONDER](https://wonder.cdc.gov/) | Stimulant and synthetic opioid deaths, 2018–24 |
 | [CDC county injury and overdose data](https://data.cdc.gov/d/psx4-wq38) | All overdoses, suicide, homicide, 2019–24 |
 | [NCHS drug poisoning by county](https://data.cdc.gov/d/p56q-jrxg) | Overdose timeline, 1999–2016 |
@@ -84,13 +94,20 @@ Counties follow the 2017 boundaries. `common.fips()` converts older and newer co
 | [FHFA](https://www.fhfa.gov/data/hpi) and [Zillow](https://www.zillow.com/research/data/) | House price change, typical home value |
 | [HUD](https://www.huduser.gov/portal/datasets/nsp_foreclosure_data.html) and [CFPB](https://www.consumerfinance.gov/data-research/mortgage-performance-trends/) | Modelled foreclosure rate 2007–08, late mortgages |
 | [Eviction Lab](https://evictionlab.org/) | Eviction filings |
-| [Vera Institute](https://github.com/vera-institute/incarceration-trends) | Jail population |
+| [Vera Institute](https://github.com/vera-institute/incarceration-trends) | Jail and prison population |
 | [Social Capital Atlas](https://socialcapital.org/) | Friendship across class, volunteering |
+| [Opportunity Atlas](https://opportunityinsights.org/data/) | Upward mobility and adult jailing of children from poor families |
+| [Health Inequality Project](https://healthinequality.org/) | Life expectancy of the poorest and richest quarters, 2001–14 |
+| [HUD Picture of Subsidized Households](https://www.huduser.gov/portal/datasets/assthsg.html) | Homes with federal rent help |
+| [CDC/ATSDR Social Vulnerability Index](https://www.atsdr.cdc.gov/place-health/php/svi/index.html) | Combined vulnerability rank, 2022 |
+| CDC opioid dispensing rates, [2012](https://archive.cdc.gov/www_cdc_gov/drugoverdose/rxrate-maps/county2012.html) and [2023 copy](https://midb.uspatial.umn.edu/hcdp/dataset/opioid-dispensing-rates-by-county-2019-2023) | Opioid prescriptions per 100 residents |
 | [World Bank](https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=US) | US consumer prices, for inflation |
 | [GDELT](https://www.gdeltproject.org/) with the [3DLNews](https://github.com/wm-newslab/3DLNews) outlet list | Local news tone and topics |
 | [Reddit archive on Hugging Face](https://huggingface.co/datasets/open-index/arctic) | State subreddit titles |
 | [County Tweet Lexical Bank](https://zenodo.org/records/4895623) | County word use on Twitter, 2009–15 |
 | [Library of Congress](https://www.loc.gov/collections/chronicling-america/) | Benzedrine in old newspapers |
+| [NCHS death certificates, public files](https://www.cdc.gov/nchs/nvss/mortality_public_use_data.htm) | Overdose deaths by schooling, race and usual job, 2006–25 |
+| [Census ACS microdata](https://www.census.gov/programs-surveys/acs/microdata.html) | Population by schooling and job, 2006–24 |
 | [us-atlas](https://github.com/topojson/us-atlas) | County outlines |
 <!--/SOURCES-->
 
@@ -104,4 +121,7 @@ Counties with fewer than 10 deaths are left blank wherever CDC WONDER counts are
 - Mediator and moderator models split up a statistical link. They cannot show that one thing causes another.
 - FRED does not allow scraping, so nothing here is taken from it. Series it carries were downloaded from the agencies that publish them.
 - Reddit text is used only as state totals. Usernames and post bodies are never fetched, and no title is published.
+- The social measures overlap heavily: poverty, food stamps and Medicaid largely describe the same places. Housing insecurity, utility shut-offs and lack of transport are modelled from the same survey and are nearly interchangeable (rank correlation above 0.9). Do not count them as separate evidence.
+- Counties with a large prison look unusual on jobs, marriage and living alone, because the census counts prisoners where they are held.
+- The class study describes people who died. It cannot show that schooling or a job prevents an overdose, since addiction can also cut both short.
 - Many health measures are modelled from local demographics, so some links are partly built in.

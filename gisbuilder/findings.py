@@ -4,6 +4,7 @@ import re
 import numpy as np
 from common import ROOT
 import split as SP
+from class_deaths import facts
 
 
 def fill(body, D):
@@ -36,7 +37,7 @@ def fill(body, D):
         "rmeth": rho("piece80", "meth"), "rlife": rho("lifeexp", "stimdeath"), "rlifew": rho("lifeexp", "stimdeath", True), "rlfp": rho("lfp", "stimdeath"), "rfood": rho("foodinsec", "stimdeath"), "rba": rho("ba", "stimdeath"), "rsmi": rho("smi", "meth"), "rpiece": rho("piece80", "stimdeath"),
         "lowpiece": f"{np.mean(L['piece80'][hi] < .1) * 100:.0f}%", "pjobs": f"{jobs / 1e6:.1f} million", "assumed": f"{next(p['jobs'] * p['pct'] / 100 for p in D['pay'] if p['assumed']) / jobs * 100:.0f}%", "nind": len(D["pay"]),
         **two, "medind": ci(MED["stim_income"]["indirect"][0], MED["stim_income"]["ci"]["indirect"][0]), "medtot": ci(MED["stim_income"]["total"], MED["stim_income"]["ci"]["total"]), "shock": ci(MED["shock_od"]["total"], MED["shock_od"]["ci"]["total"]),
-        "fdis": ci(MED["foreclose_distress"]["total"], MED["foreclose_distress"]["ci"]["total"]), "wchg": rho("incchg", "stimdeath", True), "winc": rho("inc05", "stimdeath", True), "wun": rho("unlong", "stimdeath", True), "wchgod": rho("incchg", "oddeath", True),
+        "fdis": ci(MED["foreclose_distress"]["total"], MED["foreclose_distress"]["ci"]["total"]), "wchg": rho("incchg", "stimdeath", True), "winc": rho("inc05", "stimdeath", True), "wun": rho("unlong", "stimdeath", True), "wchgod": rho("incchg", "oddeath", True), **facts(D["class"]),
     }
     out = re.sub(r"\{\{(\w+)\}\}", lambda m: str(V[m[1]]), body)
     unused = set(V) - set(re.findall(r"\{\{(\w+)\}\}", body))

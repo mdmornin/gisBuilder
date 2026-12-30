@@ -1,7 +1,50 @@
 <button class="toggle" id="themeBtn" type="button">Toggle theme</button>
 <h1>County Atlas: work, drugs and health in the United States</h1>
-<p class="lede">Overlay {{layers}} county measures from national surveys, death records and business counts, and test how they relate. The first case study asks whether places built on factory piece-rate pay have more methamphetamine use today.</p>
+<p class="lede">Overlay {{layers}} county measures from national surveys, death records and business counts, and test how they relate. Start with who dies of an overdose, by schooling and by job. A second study asks whether places built on factory piece-rate pay have more methamphetamine use today.</p>
 <div class="tiles" id="tiles"></div>
+
+<section class="sec" id="class"><h2>Who dies of an overdose is a story about class</h2>
+<div class="card answer" style="margin-top:12px"><p><b>In 2023, working-age Americans without a college degree died of overdoses at {{cg23}} times the rate of graduates. In 2006 it was {{cg06}} times.</b> They were {{cpop}} of people ages 25 to 64 and {{csh}} of the overdose deaths.</p>
+<p>These figures come from every US death certificate from 2006 to 2025, which record each person's schooling and usual job. Unlike the county maps below, they describe people, not places.</p></div>
+
+<h3 style="margin-top:24px">The gap opened as the drugs got deadlier</h3>
+<p class="desc">Deaths per 100,000 people ages 25 to 64, by schooling. Choose a drug, or compare with other causes of death.</p>
+<div class="bar"><label>Show <select id="clKey"></select></label></div>
+<div class="card"><div id="clLines"></div><p class="read" id="clRead" aria-live="polite"></p></div>
+<div class="findings" style="margin-top:12px">
+<div class="card finding"><b>Graduates were largely spared</b>From 2006 to 2023 the rate rose from {{cno06}} to {{cno23}} per 100,000 without a degree, and from {{cba06}} to {{cba23}} with one. Had everyone died at graduates' rates, about {{cexc}} of the {{ctot}} overdose deaths since 2006 would not be in the count.</div>
+<div class="card finding"><b>Deaths are now falling, but the gap remains</b>From 2023 to 2025 the rate fell {{cdno}} for people without a degree and {{cdba}} for graduates. Those without one still die at {{cg25}} times the graduate rate.</div>
+<div class="card finding"><b>Overdose is the most unequal of these deaths</b>In 2023 the gap was {{cmeth}}-fold for deaths involving meth-type stimulants and about {{cfent}}-fold for fentanyl. It was {{calc}}-fold for alcohol-caused deaths and {{csui}}-fold for suicide.</div>
+<div class="card finding"><b>More graduates is not the explanation</b>As more people finish college, those who do not may be worse off to begin with. But among people born in the 1970s, whose share with degrees moved only from {{ccb10}} to {{ccb22}}, the gap still grew from {{cc10}}-fold in 2010 to {{cc22}}-fold in 2022.</div>
+</div>
+
+<h3 style="margin-top:24px">Class divides every racial group</h3>
+<p class="desc">Average yearly overdose deaths per 100,000, ages 25 to 64, 2021 to 2025. Black and white graduates die at similar rates, {{cbba}} and {{cwba}}. Among those who did not finish high school the rates are {{cblo}} and {{cwlo}}.</p>
+<div class="card scroll"><div id="clRace"></div></div>
+<p class="muted" style="font-size:12.5px;margin-top:8px">Class does not replace race. American Indian and Alaska Native people have the highest rate at every level of schooling, and death certificates are known to undercount them.</p>
+
+<h3 style="margin-top:24px">The job tells the same story</h3>
+<p class="desc">Construction workers died of overdoses at {{ccon}} per 100,000 a year, against {{cedu}} for teachers and librarians. The number on the right is the share of workers in that field with a college degree.</p>
+<div class="labgrid"><div class="card scroll"><div id="clJobs"></div></div>
+<div class="card scroll"><h3>Of all deaths at ages 25 to 64, how many were overdoses?</h3><p class="muted" style="font-size:12.5px">For construction laborers it was {{clab}}. For schoolteachers it was {{cteach}}, and for everyone {{call}}.</p><div id="clNamed"></div></div></div>
+<p class="muted" style="font-size:12.5px;margin-top:8px">Certificates list the job a person did for most of their life. The population counts people who held such a job in the past five years. That mismatch makes rates for hard physical jobs somewhat too high, so the panel on the right uses deaths only. Its shares run high for jobs done by younger people, such as waiters, who seldom die of anything else.</p>
+
+<h3 style="margin-top:24px">Poorer places do not have many more people with drug problems. They have more deaths.</h3>
+<p class="desc">The {{creg}} regions of the national drug survey, in five groups of equal population from lowest to highest income.</p>
+<div class="two"><div class="card"><h3>Has a drug use disorder, % of ages 12+</h3><div id="clUse"></div></div><div class="card"><h3>Overdose deaths per 100,000</h3><div id="clDie"></div></div></div>
+<p class="read" style="max-width:780px">The poorest fifth has {{cdud}} times the drug use disorder of the richest, which may be no difference at all. It has {{codr}} times the overdose deaths. Part of the reason is which drugs are used: meth use and opioid misuse are more common in poorer regions, while cocaine is not.</p>
+<h3 style="margin-top:24px">Where poor children could climb, fewer people die of overdoses</h3>
+<p class="desc">{{cmn}} counties, sorted by household income and by how far children from poor families rose. Poor counties where they rose far have {{cmpoor}} overdose deaths per 100,000. Richer counties where they stayed poor have {{cmrich}}.</p>
+<div class="card scroll"><div id="clClimb"></div></div>
+<p class="read" style="max-width:780px">Among counties in the same state with similar age, race and rurality, each 29 places out of 100 up the mobility ranking (one standard deviation) go with {{cmalone}} fewer overdose deaths. With income, college degrees and cross-class friendship held constant too, it is {{cmtog}}, while income itself no longer shows a link: a ratio of {{cminc}}. The link holds after allowing for each county's 1999 overdose rate.</p>
+<p class="muted" style="font-size:12.5px">Upward mobility is the average adult income rank of children born 1978–83 to parents at the 25th percentile, from tax records (Opportunity Atlas). Addiction among those same children could lower their adult incomes, so part of the link may run backward. Low mobility is also more common where more residents are Black.</p>
+<div class="bar"><button class="chipbtn" type="button" data-show="mobility,oddeath">Map upward mobility with overdose deaths</button></div>
+<div class="findings" style="margin-top:12px">
+<div class="card finding"><b>The place gap widened after 2019</b>Overdose deaths were {{cp19x}} higher in the poorest fifth of counties than in the richest in 2019, and {{cp24x}} higher in 2024. Both years come from the same CDC file.</div>
+<div class="card finding"><b>Marriage and a degree both go with fewer deaths</b>Married people without a degree die of overdoses at about the rate of unmarried graduates: {{cmno}} and {{csba}} per 100,000. For the unmarried without a degree it is {{csno}}. Addiction can also end a marriage, so this runs both ways.</div>
+</div>
+<details><summary>Show the schooling figures as a table</summary><div class="scroll" id="clTable"></div></details>
+<p class="muted" style="font-size:12.5px;margin-top:8px">Schooling stands in for class here, because certificates do not record income. The figures show who dies, not why. Addiction can cut short schooling and work as well as follow from having less of them.</p></section>
 
 <section class="sec"><h2>Does piece-rate work go with amphetamine use?</h2>
 <div class="card answer" style="margin-top:12px"><p><b>At the county level, there is little sign of it.</b> Counties with more piece-rate factory jobs in 1980 do have somewhat more meth-type stimulant deaths today. That gap nearly disappears once counties are compared with others in the same state.</p>
@@ -13,7 +56,7 @@
 <div class="card finding"><b>Nothing points to piece rates themselves</b>When the pay table was dealt out to industries at random, {{beat}} of the shuffled versions showed an equal or stronger link than the real one.</div>
 <div class="card finding"><b>One lead worth following: steel</b>Counties with more steel and foundry piecework have more fentanyl-type deaths within states: a ratio of {{steelf}}. This was one of {{nvar}} side checks, and it may reflect the collapse of steel towns, not how people were paid.</div>
 <div class="card finding"><b>Low income is the likelier go-between</b>Counties with more piecework had lower incomes in 2005, and lower-income counties have more stimulant deaths. That indirect path is {{medind}} on the explorer's scale, though the total link could still be zero.</div>
-<div class="card finding"><b>Friendship across class marks a growing gap</b>Where rich and poor people are seldom friends, overdose deaths went from {{ecl99}} to {{ecl24}} per 100,000 between 1999 and 2024. Where they often are, deaths went from {{ech99}} to {{ech24}}.</div>
+<div class="card finding"><b>Friendship across class marks a growing gap</b>Where rich and poor people are seldom friends, overdose deaths went from {{ecl99}} to {{ecl24}} per 100,000 between 1999 and 2024. Where they often are, deaths went from {{ech99}} to {{ech24}}. Most of this link disappears once upward mobility is held constant.</div>
 <div class="card finding"><b>Drug talk follows drug harm, but tone does not</b>States where local papers cover drugs more have more overdose deaths, a correlation of {{tnews}}. States whose subreddits mention meth more report more meth use: {{tmeth}}, though that rests on only {{tmethn}} titles. How gloomy the news sounds says nothing about deaths.</div>
 <div class="card finding"><b>The recession gap came before the recession</b>Counties where unemployment jumped most in 2007–10 have more overdose deaths today: {{unh24}} per 100,000, against {{unl24}} where it rose least. But in 1999 they already had {{unh99}} against {{unl99}}.</div>
 <div class="card finding"><b>Where incomes were matters more than how they changed</b>Within states, income in 2005 has a correlation of {{winc}} with stimulant deaths. Real income growth since then has {{wchg}}.</div>
@@ -107,6 +150,7 @@
 <li><b>Exposure.</b> Incentive-pay shares come from <a href="https://www.bls.gov/opub/mlr/1982/05/art3full.pdf">Carlson, Monthly Labor Review, May 1982</a>, plus a <a href="https://fraser.stlouisfed.org/title/industry-wage-survey-men-s-boys-shirts-4611/industry-wage-survey-men-s-shirts-separate-trousers-may-1978-499535">1978 survey of trouser plants</a>. National shares were applied to every county, so real differences between plants are missed. This kind of error tends to pull results toward "no link".</li>
 <li><b>Jobs in 1980.</b> Census County Business Patterns, with hidden cells filled in by <a href="https://www.fpeckert.me/cbp/">Eckert, Fort, Schott and Yang</a>.</li>
 <li><b>Deaths.</b> CDC WONDER, 2018–24, for {{nco}} counties. "Meth-type stimulants" (ICD-10 T43.6) is mostly methamphetamine but includes other amphetamines. "Fentanyl-type" is T40.4. In {{supp}} counties there were fewer than 10 stimulant deaths. The exact number is hidden, so the model treats it as unknown, and the map leaves those counties gray.</li>
+<li><b>Deaths by schooling and job.</b> Public death certificate files from the <a href="https://www.cdc.gov/nchs/nvss/mortality_public_use_data.htm">National Center for Health Statistics</a>, 2006–25, with population from Census microdata. Rates are adjusted to the 2024 mix of ages and sexes. An overdose is any drug poisoning, whatever the intent. Schooling was missing for 3–6% of overdose deaths and was filled in proportionally. Counts by schooling for 2018–21 match a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10559184">published study</a> exactly. There was no usable 2020 population file, so 2019 and 2021 were averaged, and 2025 uses 2024. A relative reports the schooling, and sometimes overstates it. Jobs cover 2021–25, and about one overdose death in four had no usable job listed, or was a homemaker.</li>
 <li><b>Drug use.</b> SAMHSA's National Survey on Drug Use and Health, 2021–23, reports small-area estimates for regions of one or more counties. Every county in a region shows the same value. The case study uses {{nreg}} regions, not counties, for these outcomes.</li>
 <li><b>Models.</b> Deaths use negative binomial regression, and survey use a weighted regression on log prevalence. Intervals allow for counties in the same state being alike. In simulated data with a known effect, the death model recovered it. Dropping any one of the eight largest industries leaves the main ratio between {{loolo}} and {{loohi}}.</li>
 <li><b>Timing.</b> Exposure is from 1980 and outcomes from about 2018–24. People have moved, and most of those factories have closed. An effect during the piecework years themselves would not show up here.</li>

@@ -6,8 +6,11 @@ A platform for overlaying US county data on one map and testing how measures rel
 
 The first case study asks whether places built on factory piece-rate pay have more methamphetamine use today. At the county level there is little sign of it. The link seen in raw data nearly disappears when counties are compared with others in the same state. This does not rule out an effect on individual workers.
 
+The class study asks who dies of an overdose. In 2023, people ages 25 to 64 without a college degree died at 7.9 times the rate of graduates, up from 3.7 times in 2006.
+
 ## What the report does
 
+- **Class and overdose deaths:** 20 years of US death certificates by schooling, race and job, next to county income, drug use and upward mobility.
 - **Atlas:** any measure, or two at once, on a zoomable county map that also rearranges into population bubbles or a UMAP similarity map. It has a guided tour and plays overdose deaths, unemployment, real income and home values year by year.
 - **Correlation lab:** any two measures, with optional controls, within-state comparison and intervals from resampling states.
 - **Split the country:** overdose deaths since 1999 for the lowest and highest fifth of counties on any measure.
@@ -40,6 +43,9 @@ The mediator, moderator and text steps are separate:
 .venv/Scripts/python gisbuilder/reddit.py           # reads titles only from a public archive
 .venv/Scripts/python gisbuilder/tweets.py
 .venv/Scripts/python gisbuilder/text_scores.py
+.venv/Scripts/python gisbuilder/mortality.py        # death certificates and Census microdata: 13 GB, needs unzip, about 10 minutes
+.venv/Scripts/python gisbuilder/class_deaths.py     # data/class.json
+.venv/Scripts/python tests/test_class.py            # checks the death counts against a published study
 .venv/Scripts/python tests/test_mediation.py
 .venv/Scripts/python tests/test_moderation.py
 .venv/Scripts/python gisbuilder/reel.py             # the vertical video in media/ (uses Windows fonts)
@@ -100,6 +106,8 @@ Counties follow the 2017 boundaries. `common.fips()` converts older and newer co
 | [Reddit archive on Hugging Face](https://huggingface.co/datasets/open-index/arctic) | State subreddit titles |
 | [County Tweet Lexical Bank](https://zenodo.org/records/4895623) | County word use on Twitter, 2009–15 |
 | [Library of Congress](https://www.loc.gov/collections/chronicling-america/) | Benzedrine in old newspapers |
+| [NCHS death certificates, public files](https://www.cdc.gov/nchs/nvss/mortality_public_use_data.htm) | Overdose deaths by schooling, race and usual job, 2006–25 |
+| [Census ACS microdata](https://www.census.gov/programs-surveys/acs/microdata.html) | Population by schooling and job, 2006–24 |
 | [us-atlas](https://github.com/topojson/us-atlas) | County outlines |
 <!--/SOURCES-->
 
@@ -115,4 +123,5 @@ Counties with fewer than 10 deaths are left blank wherever CDC WONDER counts are
 - Reddit text is used only as state totals. Usernames and post bodies are never fetched, and no title is published.
 - The social measures overlap heavily: poverty, food stamps and Medicaid largely describe the same places. Housing insecurity, utility shut-offs and lack of transport are modelled from the same survey and are nearly interchangeable (rank correlation above 0.9). Do not count them as separate evidence.
 - Counties with a large prison look unusual on jobs, marriage and living alone, because the census counts prisoners where they are held.
+- The class study describes people who died. It cannot show that schooling or a job prevents an overdose, since addiction can also cut both short.
 - Many health measures are modelled from local demographics, so some links are partly built in.

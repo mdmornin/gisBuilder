@@ -20,7 +20,7 @@ $("csv").onchange = e => { if (e.target.files[0]) loadCSV(e.target.files[0]); };
 document.querySelectorAll("[data-show]").forEach(b => b.onclick = () => { const [a, c] = b.dataset.show.split(","); Atlas.go(a, c); });
 document.querySelectorAll("[data-lab]").forEach(b => b.onclick = () => { const [a, c] = b.dataset.lab.split(","); Lab.pick(a, c, true); $("lab").scrollIntoView({ behavior: still ? "auto" : "smooth" }); });
 function grads() { $("matGrad").style.background = `linear-gradient(90deg, ${css("--neg")}, ${css("--mid")}, ${css("--pos")})`; }
-function theme() { grads(); Atlas.theme(); Lab.theme(); Split.theme(); Med.theme(); Talk.theme(); Story.theme(); Game.theme(); }
+function theme() { grads(); Atlas.theme(); Lab.theme(); Split.theme(); Med.theme(); Talk.theme(); Story.theme(); Class.theme(); Game.theme(); }
 $("themeBtn").onclick = () => { const h = document.documentElement, dark = h.dataset.theme ? h.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; h.dataset.theme = dark ? "light" : "dark"; theme(); };
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", theme);
-grads(); tiles(); typeCards(); catalogue(); Atlas.boot(); Lab.boot(); Split.boot(); Med.boot(); Talk.boot(); Story.boot(); Game.boot();
+grads(); tiles(); typeCards(); catalogue(); Atlas.boot(); Lab.boot(); Split.boot(); Med.boot(); Talk.boot(); Story.boot(); Class.boot(); Game.boot();

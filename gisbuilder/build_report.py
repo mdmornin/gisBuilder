@@ -1,7 +1,7 @@
 """Pack layers, outlines, county groups and the case study into report.html, one self-contained page.
 
     python gisbuilder/build_report.py          full build, needs every download
-    python gisbuilder/build_report.py text     keeps the county data already in report.html and refreshes the news, Reddit and old-newspaper results
+    python gisbuilder/build_report.py text     keeps the county data already in report.html and refreshes the news, Reddit, old-newspaper and class results
 """
 import json
 import sys
@@ -92,15 +92,15 @@ def text_only():
 
 if __name__ == "__main__":
     from findings import fill
-    D = text_only() if "text" in sys.argv[1:] else pack(); body = fill(read("report/body.html"), D)
-    js = "".join(read(f"report/{n}.js") for n in ("core", "atlas", "lab", "split", "mediate", "talk", "story", "game", "main")).replace("/*__DATA__*/null", json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
+    D = text_only() if "text" in sys.argv[1:] else pack(); D["class"] = json.loads(read("data/class.json")); body = fill(read("report/body.html"), D)
+    js = "".join(read(f"report/{n}.js") for n in ("core", "atlas", "lab", "split", "mediate", "talk", "story", "class", "game", "main")).replace("/*__DATA__*/null", json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     html = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>County Atlas: Work, Drugs and Health</title>
-<meta name="description" content="An interactive atlas of {len(D["layers"])} county measures, with a case study of factory piece-rate pay and methamphetamine.">
+<meta name="description" content="An interactive atlas of {len(D["layers"])} county measures, with a study of class and overdose deaths and one of factory piece-rate pay and methamphetamine.">
 <style>
 {read("report/report.css")}</style>
 </head>

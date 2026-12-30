@@ -59,7 +59,9 @@ To change only the page, edit `report/` and rerun `build_report.py`. That step s
 
 **Quick way:** put a CSV with a `fips` column (five-digit county codes) and number columns in `data/user/`, then rerun `build_layers.py` and `build_report.py`. The columns appear under "My layers".
 
-**Permanent way:** add a row to `catalog.csv`. `source` names an adapter in `gisbuilder/sources.py`, `field` is the column it should return, `scale` multiplies the value, and `kind` says whether it is survey, model, records or derived. A new source needs one new function there that returns values indexed by county code.
+**Permanent way:** add a row to `catalog.csv`. `source` names an adapter in `gisbuilder/sources.py`, `field` is the column it should return, `scale` multiplies the value, and `kind` says whether it is survey, model, records or derived. A new source needs one new function there that returns values indexed by county code. The social determinants that need more than a column lookup are in `gisbuilder/sdoh.py`.
+
+Without the files saved by hand, run `build_layers.py --new`. It adds only the layers `data/layers.csv` lacks and leaves the rest alone. `tests/test_sdoh.py` checks the social measures against national totals.
 
 Counties follow the 2017 boundaries. `common.fips()` converts older and newer codes.
 
@@ -68,9 +70,9 @@ Counties follow the 2017 boundaries. `common.fips()` converts older and newer co
 <!--SOURCES-->
 | Source | Used for |
 |---|---|
-| [County Health Rankings 2025](https://www.countyhealthrankings.org/) | Income, poverty, housing, health behaviors, life expectancy |
-| [CDC PLACES](https://www.cdc.gov/places/) | Modelled disease and mental health estimates |
-| [Census ACS 2019–23](https://www.census.gov/programs-surveys/acs) | Occupations, education, labor force |
+| [County Health Rankings 2025](https://www.countyhealthrankings.org/) | Income, poverty, schools, neighborhoods, access to care, health behaviors, life expectancy |
+| [CDC PLACES](https://www.cdc.gov/places/) | Modelled disease, mental health, housing insecurity and transport estimates |
+| [Census ACS 2019–23](https://www.census.gov/programs-surveys/acs) | Occupations, education, labor force, wealth, poverty, housing, family, Medicaid |
 | [CDC WONDER](https://wonder.cdc.gov/) | Stimulant and synthetic opioid deaths, 2018–24 |
 | [CDC county injury and overdose data](https://data.cdc.gov/d/psx4-wq38) | All overdoses, suicide, homicide, 2019–24 |
 | [NCHS drug poisoning by county](https://data.cdc.gov/d/p56q-jrxg) | Overdose timeline, 1999–2016 |
@@ -84,8 +86,13 @@ Counties follow the 2017 boundaries. `common.fips()` converts older and newer co
 | [FHFA](https://www.fhfa.gov/data/hpi) and [Zillow](https://www.zillow.com/research/data/) | House price change, typical home value |
 | [HUD](https://www.huduser.gov/portal/datasets/nsp_foreclosure_data.html) and [CFPB](https://www.consumerfinance.gov/data-research/mortgage-performance-trends/) | Modelled foreclosure rate 2007–08, late mortgages |
 | [Eviction Lab](https://evictionlab.org/) | Eviction filings |
-| [Vera Institute](https://github.com/vera-institute/incarceration-trends) | Jail population |
+| [Vera Institute](https://github.com/vera-institute/incarceration-trends) | Jail and prison population |
 | [Social Capital Atlas](https://socialcapital.org/) | Friendship across class, volunteering |
+| [Opportunity Atlas](https://opportunityinsights.org/data/) | Upward mobility and adult jailing of children from poor families |
+| [Health Inequality Project](https://healthinequality.org/) | Life expectancy of the poorest and richest quarters, 2001–14 |
+| [HUD Picture of Subsidized Households](https://www.huduser.gov/portal/datasets/assthsg.html) | Homes with federal rent help |
+| [CDC/ATSDR Social Vulnerability Index](https://www.atsdr.cdc.gov/place-health/php/svi/index.html) | Combined vulnerability rank, 2022 |
+| CDC opioid dispensing rates, [2012](https://archive.cdc.gov/www_cdc_gov/drugoverdose/rxrate-maps/county2012.html) and [2023 copy](https://midb.uspatial.umn.edu/hcdp/dataset/opioid-dispensing-rates-by-county-2019-2023) | Opioid prescriptions per 100 residents |
 | [World Bank](https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=US) | US consumer prices, for inflation |
 | [GDELT](https://www.gdeltproject.org/) with the [3DLNews](https://github.com/wm-newslab/3DLNews) outlet list | Local news tone and topics |
 | [Reddit archive on Hugging Face](https://huggingface.co/datasets/open-index/arctic) | State subreddit titles |
@@ -104,4 +111,6 @@ Counties with fewer than 10 deaths are left blank wherever CDC WONDER counts are
 - Mediator and moderator models split up a statistical link. They cannot show that one thing causes another.
 - FRED does not allow scraping, so nothing here is taken from it. Series it carries were downloaded from the agencies that publish them.
 - Reddit text is used only as state totals. Usernames and post bodies are never fetched, and no title is published.
+- The social measures overlap heavily: poverty, food stamps and Medicaid largely describe the same places. Housing insecurity, utility shut-offs and lack of transport are modelled from the same survey and are nearly interchangeable (rank correlation above 0.9). Do not count them as separate evidence.
+- Counties with a large prison look unusual on jobs, marriage and living alone, because the census counts prisoners where they are held.
 - Many health measures are modelled from local demographics, so some links are partly built in.

@@ -1,4 +1,6 @@
-"""Read catalog.csv, run the adapters, add anything in data/user, and write data/layers.csv (one row per county)."""
+"""Read catalog.csv, run the adapters, add anything in data/user, and write data/layers.csv (one row per county).
+
+--new computes only the layers that data/layers.csv does not have yet and leaves the others as they are, for when some raw files are missing."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -20,7 +22,12 @@ def load_catalog():
 if __name__ == "__main__":
     cat, base = load_catalog(), counties()
     out = {}
+    old = pd.read_csv(ROOT / "data/layers.csv", dtype={"fips": str}).set_index("fips") if "--new" in sys.argv else pd.DataFrame()
+    out.update({i: old[i] for i in cat.id if i in old})
     for src, rows in cat.groupby("source", sort=False):
+        rows = rows[~rows.id.isin(out)]
+        if rows.empty:
+            continue
         if src.startswith("user:"):
             d = pd.read_csv(USER / src[5:]); key = next(c for c in d if c.lower() == "fips")
             d.index = fips(d[key]).values; got = {f: pd.to_numeric(d[f], errors="coerce") for f in rows.field}
@@ -29,7 +36,8 @@ if __name__ == "__main__":
         for _, r in rows.iterrows():
             s = got[r.field]
             out[r.id] = (s.groupby(level=0).mean().reindex(base.index) * r.scale)
-    d = pd.concat([base, acs(["pop"])["pop"].reindex(base.index).rename("pop"), pd.DataFrame(out)[list(cat.id)]], axis=1)
+    pop = old["pop"] if "pop" in old else acs(["pop"])["pop"].reindex(base.index).rename("pop")
+    d = pd.concat([base, pop, pd.DataFrame(out)[list(cat.id)]], axis=1)
     d.index.name = "fips"
     d.round(4).to_csv(ROOT / "data/layers.csv")
     print(f"{len(cat)} layers, {len(d)} counties")

@@ -22,6 +22,43 @@ foodinsec,chr,Food Insecurity,100,1,Economy,Food insecurity,%,2022,model,
 housecost,chr,Severe Housing Cost Burden,100,1,Economy,Severe housing cost burden,%,2019-23,survey,Households spending half or more of income on housing.
 homeown,chr,Homeownership,100,1,Economy,Homeownership,%,2019-23,survey,
 broadband,chr,Broadband Access,100,1,Economy,Broadband access,%,2019-23,survey,
+capinc,acs_social,capinc,1,1,Class,Households with investment income,% of households,2019-23,survey,"Interest, dividends or net rental income: a sign of owning wealth, not only earning wages. American Community Survey."
+top5,sdoh,top5,1,1,Class,Income going to the top 5%,% of all income,2019-23,survey,Share of all household income received by the best-paid 5% of households. American Community Survey. Connecticut is blank.
+professional,acs_social,professional,1,1,Class,Managers and professionals,% of workers,2019-23,survey,"Management, business, science, law, education, arts and health practitioner occupations. American Community Survey."
+service,acs_social,service,1,1,Class,Service occupations,% of workers,2019-23,survey,"Care aides, food service, cleaning, personal care and security. American Community Survey."
+menidle,acs_social,menidle,1,1,Class,Men 25-54 without a job,% of men 25-54,2019-23,survey,"Unemployed or not in the labor force. Includes men in prisons and other institutions, so counties with a large prison look high. American Community Survey."
+poverty,acs_social,poverty,1,1,Class,People in poverty,%,2019-23,survey,Income below the federal poverty line. American Community Survey.
+deeppov,acs_social,deeppov,1,1,Class,People in deep poverty,%,2019-23,survey,Income below half the federal poverty line. College towns look high because students count. American Community Survey.
+snap,acs_social,snap,1,1,Class,Households on food stamps (SNAP),% of households,2019-23,survey,American Community Survey.
+freelunch,chr,Children Eligible for Free or Reduced Price Lunch,100,1,Class,Children eligible for free or cheap school lunch,% of pupils,2022-23,records,States count eligibility in different ways. County Health Rankings.
+mobility,sdoh,mobility,1,1,Class,Upward mobility of poor children,percentile,born 1978-83,records,"Average adult income rank of children whose parents were at the 25th percentile, by the county where they grew up (Opportunity Atlas, from tax records). Under 500 children: left out."
+poorjail,sdoh,poorjail,1,1,Class,Poor children jailed as adults,%,born 1978-83,records,Share in jail or prison on 1 April 2010 among children whose parents were at the 25th income percentile (Opportunity Atlas). Under 500 children: left out.
+lifepoor,sdoh,lifepoor,1,1,Class,Life expectancy of the poorest quarter,years,2001-14,records,"Expected age at death for 40-year-olds in the lowest national income quarter, adjusted for race, mean of women and men (Health Inequality Project, from tax and death records). About 1,560 larger counties."
+lifegap,sdoh,lifegap,1,1,Class,"Life expectancy gap, richest minus poorest quarter",years,2001-14,records,How much longer 40-year-olds in the top income quarter can expect to live than those in the bottom quarter (Health Inequality Project). Noisy in smaller counties.
+svi,sdoh,svi,1,2,Class,Social Vulnerability Index,0-1 rank,2018-22,derived,"CDC/ATSDR rank built from 16 census measures of poverty, family, race, housing and transport. It overlaps with many layers here by design."
+somecollege,chr,Some College,100,1,Education,Some college,% of ages 25-44,2019-23,survey,"County Health Rankings, from the American Community Survey."
+gradrate,chr,High School Graduation,100,1,Education,High school graduation rate,% on time,varies by state,records,States define the graduating class in different ways. County Health Rankings.
+reading,chr,Reading Scores,1,2,Education,Third-grade reading level,grade level,2019,records,"3.0 means pupils read at the level of an average third-grader (Stanford Education Data Archive, via County Health Rankings)."
+schoolfund,chr,School Funding Adequacy,0.001,1,Education,School funding gap,$1000s per pupil,2022,model,Actual spending minus the estimated spending needed for average test scores. Negative means underfunded (County Health Rankings).
+schoolseg,chr,School Segregation,1,2,Education,School segregation,index 0-1,2023-24,records,How unevenly pupils of different races are spread across schools. 0 is an even spread (County Health Rankings).
+youthout,chr,Disconnected Youth,100,1,Education,Young people out of school and work,% of ages 16-19,2019-23,survey,"Published for about 1,150 larger counties (County Health Rankings)."
+housinsec,places,HOUSINSECU,1,1,Housing,Housing insecurity,% of adults,2023,model,"Could not pay the rent, mortgage or utility bills in the past year. CDC PLACES estimate from the BRFSS survey, age-adjusted, in states that asked the question."
+shutoff,places,SHUTUTILITY,1,1,Housing,Threatened with utility shut-off,% of adults,2023,model,"Past year. CDC PLACES estimate from the BRFSS survey, age-adjusted, in states that asked the question."
+crowded,acs_social,crowded,1,1,Housing,Crowded homes,% of homes,2019-23,survey,More than one person per room. American Community Survey.
+mobile,acs_social,mobile,1,1,Housing,Mobile homes,% of homes,2019-23,survey,American Community Survey.
+oldhomes,acs_social,oldhomes,1,1,Housing,Homes built before 1960,% of homes,2019-23,survey,Older homes more often have lead paint. American Community Survey.
+abandoned,acs_social,abandoned,1,1,Housing,Long-term empty homes,% of homes,2019-23,survey,"Vacant and not for rent, for sale or seasonal, a rough sign of abandonment. American Community Survey."
+hudhomes,sdoh,hudhomes,1,1,Housing,Homes with federal rent help,% of homes,2023,records,"Vouchers, public housing and project-based aid (HUD). Connecticut is blank."
+moved,acs_social,moved,1,1,Housing,Moved in the past year,% of residents,2019-23,survey,American Community Survey.
+nocar,acs_social,nocar,1,1,Neighborhood,Households without a car,% of households,2019-23,survey,American Community Survey.
+notransport,places,LACKTRPT,1,1,Neighborhood,Lacks reliable transportation,% of adults,2023,model,"Past year. CDC PLACES estimate from the BRFSS survey, age-adjusted, in states that asked the question."
+longcommute,chr,Long Commute - Driving Alone,100,1,Neighborhood,Long commute alone,% of solo drivers,2019-23,survey,Over 30 minutes (County Health Rankings).
+exercise,chr,Access to Exercise Opportunities,100,1,Neighborhood,Lives near a place to exercise,% of residents,2020-24,records,County Health Rankings.
+foodaccess,chr,Limited Access to Healthy Foods,100,1,Neighborhood,Low income and far from a grocery store,% of residents,2019,records,"County Health Rankings, from USDA."
+library,chr,Library Access,1,1,Neighborhood,Library visits,per resident,2022,records,Library systems count visits in different ways (County Health Rankings).
+childcost,chr,Child Care Cost Burden,100,1,Neighborhood,Child care cost for two children,% of household income,2023-24,model,County Health Rankings.
+childcenters,chr,Child Care Centers,1,1,Neighborhood,Child care centers,"per 1,000 children under 5",2010-22,records,States license and count centers differently (County Health Rankings).
+bwseg,chr,Residential Segregation - Black/White,1,0,Neighborhood,Black-white neighborhood segregation,index 0-100,2019-23,survey,Share of residents who would have to move for an even spread. Counties with few Black residents are left out (County Health Rankings).
 incchg,trends,incchg,1,1,Past 20 years,Real income change 2005-2023,%,2005-2023,model,"Change in median household income after inflation (Census SAIPE, CPI-U)."
 incshock,trends,incshock,1,1,Past 20 years,Real income change in the Great Recession,%,2007-2012,model,"Change in median household income after inflation (Census SAIPE, CPI-U)."
 inc05,trends,inc05,0.001,1,Past 20 years,Household income in 2005,$1000s of 2023 dollars,2005,model,Census SAIPE.
@@ -53,6 +90,10 @@ teenbirth,chr,Teen Births,1,1,Social,Teen births,"per 1,000",2017-23,records,Fem
 homicide,injury,All_Homicide,1,1,Social,Homicide,"per 100,000",2019-24,records,"CDC county rates averaged over 2019-24, with CDC's modelled values where deaths are few."
 ec,trends,ec,1,4,Social,Friendships across class lines,index,2018-2022,records,"Economic connectedness: how many higher-income friends lower-income people have, from Facebook (Social Capital Atlas). 1 means an even share."
 volunteer,trends,volunteer,1,3,Social,Volunteering groups,% of users,2018-2022,records,Share of Facebook users in volunteering or activism groups (Social Capital Atlas).
+alone,acs_social,alone,1,1,Social,People living alone,% of households,2019-23,survey,American Community Survey.
+divorced,acs_social,divorced,1,1,Social,Divorced or separated,% of ages 15+,2019-23,survey,American Community Survey.
+censusresp,chr,Census Participation,100,1,Social,Answered the 2020 census,% of households,2020,records,Replied without a visit (County Health Rankings).
+prison,sdoh,prison,1,0,Social,People in state prison,"per 100,000 ages 15-64",2015-2019,records,Counted by the county that sent them (Vera Institute). Some states do not report.
 rural,chr,% Rural,100,1,People,Rural population,%,2020,records,
 density,acs,density,1,2,People,Population density,log10 per sq mi,2019-23,survey,
 age65,chr,% 65 and Older,100,1,People,Age 65 and older,%,2023,records,
@@ -60,6 +101,9 @@ black,chr,% Non-Hispanic Black,100,1,People,Black residents,%,2023,records,
 hispanic,chr,% Hispanic,100,1,People,Hispanic residents,%,2023,records,
 native,chr,% American Indian or Alaska Native,100,1,People,American Indian or Alaska Native residents,%,2023,records,
 white,chr,% Non-Hispanic White,100,1,People,White residents,%,2023,records,Non-Hispanic white.
+foreign,acs_social,foreign,1,1,People,Born abroad,% of residents,2019-23,survey,Foreign-born residents. American Community Survey.
+limenglish,chr,% Not Proficient in English,100,1,People,Speaks little English,% of residents,2019-23,survey,"County Health Rankings, from the American Community Survey."
+veterans,acs_social,veterans,1,1,People,Veterans,% of adults,2019-23,survey,American Community Survey.
 meth,nsduh,METAMYR,1,2,Drug use,Methamphetamine use,% of ages 12+,2021-23,region,Used in the past year.
 cocaine,nsduh,COCYR,1,2,Drug use,Cocaine use,% of ages 12+,2021-23,region,Used in the past year.
 heroin,nsduh,HERYR,1,2,Drug use,Heroin use,% of ages 18+,2021-23,region,Used in the past year.
@@ -97,6 +141,12 @@ sleep,places,SLEEP,1,1,Risks and care,Short sleep,% of adults,2022,model,"Under 
 uninsured,chr,Uninsured,100,1,Risks and care,Uninsured,% under 65,2022,model,
 mhprov,chr,Mental Health Providers,100000,0,Risks and care,Mental health providers,"per 100,000",2024,records,
 pm25,chr,Air Pollution: Particulate Matter,1,1,Risks and care,Fine particle air pollution,µg/m³,2020,model,
+medicaid,acs_social,medicaid,1,1,Risks and care,"On Medicaid, working age",% of ages 19-64,2019-23,survey,Depends on whether the state expanded Medicaid. American Community Survey.
+pcp,chr,Primary Care Physicians,100000,0,Risks and care,Primary care doctors,"per 100,000",2021,records,County Health Rankings.
+dentists,chr,Dentists,100000,0,Risks and care,Dentists,"per 100,000",2022,records,County Health Rankings.
+prevstay,chr,Preventable Hospital Stays,1,0,Risks and care,Preventable hospital stays,"per 100,000 on Medicare",2022,records,Stays that good outpatient care can often prevent (County Health Rankings).
+rx12,sdoh,rx12,1,0,Risks and care,Opioid prescriptions 2012,per 100 residents,2012,records,"The national peak year. Prescriptions filled at pharmacies in the county, so a county with a regional pharmacy can look high (CDC)."
+rx23,sdoh,rx23,1,0,Risks and care,Opioid prescriptions 2023,per 100 residents,2023,records,"Prescriptions filled at pharmacies in the county (CDC, from a University of Minnesota copy)."
 twmeth,tweets,meth,1,1,Talk,Meth words on Twitter,per million words,2009-2015,records,"Meth, methhead, tweaker and similar words in a 10% Twitter sample. 2,040 counties."
 twpills,tweets,adderall,1,1,Talk,Adderall words on Twitter,per million words,2009-2015,records,"Adderall, addy, amphetamine and Vyvanse in a 10% Twitter sample. 2,040 counties."
 twopioid,tweets,opioid,1,1,Talk,Opioid words on Twitter,per million words,2009-2015,records,"Heroin, Percocet, oxycodone and similar words in a 10% Twitter sample. 2,040 counties."

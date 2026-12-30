@@ -1,16 +1,16 @@
 id,source,field,scale,digits,group,label,unit,years,kind,note
-piece80,work,piece80,1,2,Work,Piece-rate exposure 1980,% of jobs,1980,derived,"Estimated share of all jobs that were factory jobs on piece or bonus pay: 1980 jobs in 38 industries times each industry's share of production workers on incentive pay (BLS surveys, 1973-80). Women's wear and other sewn clothing are assumed at 75%, close to the 74-78% BLS found in menswear. Industries without a figure count as zero."
-piece80doc,work,piece80doc,1,2,Work,Piece-rate exposure 1980 (documented only),% of jobs,1980,derived,"The same measure without the assumed figure for women's wear and other sewn clothing."
+piece80,work,piece80,1,3,Work,Piece-rate exposure 1980,% of jobs,1980,derived,"Estimated share of all jobs that were factory jobs on piece or bonus pay: 1980 jobs in 38 industries times each industry's share of production workers on incentive pay (BLS surveys, 1973-80). Women's wear and other sewn clothing are assumed at 75%, close to the 74-78% BLS found in menswear. Industries without a figure count as zero."
+piece80doc,work,piece80doc,1,3,Work,Piece-rate exposure 1980 (documented only),% of jobs,1980,derived,The same measure without the assumed figure for women's wear and other sewn clothing.
 sewn80,work,sewn80,1,2,Work,Piece-rate exposure 1980: sewing and shoes,% of jobs,1980,derived,"The part of piece-rate exposure from textiles, hosiery, clothing, leather and footwear."
-metal80,work,metal80,1,2,Work,Piece-rate exposure 1980: steel and foundries,% of jobs,1980,derived,"The part of piece-rate exposure from basic steel and foundries. Steel incentives were mostly group plans, not individual piecework."
+metal80,work,metal80,1,3,Work,Piece-rate exposure 1980: steel and foundries,% of jobs,1980,derived,"The part of piece-rate exposure from basic steel and foundries. Steel incentives were mostly group plans, not individual piecework."
 fact80,work,fact80,1,1,Work,Factory jobs 1980,% of jobs,1980,records,"Manufacturing share of private jobs. Business counts with suppressed cells filled in by Eckert, Fort, Schott and Yang."
-piece16,work,piece16,1,2,Work,Piece-rate exposure 2016,% of jobs,2016,derived,"2016 jobs times the same 1973-80 incentive shares. It shows where the old piece-rate industries survive, not measured pay methods today."
+piece16,work,piece16,1,3,Work,Piece-rate exposure 2016,% of jobs,2016,derived,"2016 jobs times the same 1973-80 incentive shares. It shows where the old piece-rate industries survive, not measured pay methods today."
 fact16,work,fact16,1,1,Work,Factory jobs 2016,% of jobs,2016,records,Manufacturing share of private jobs.
 factloss,work,factloss,1,1,Work,Factory job share lost 1980-2016,points,1980-2016,records,Drop in manufacturing's share of jobs. Positive means factories left.
 meat16,work,meat16,1,2,Work,Meat and poultry plants 2016,% of jobs,2016,records,"Animal slaughtering and processing, among the most machine-paced factory work."
 truck16,work,truck16,1,2,Work,Trucking jobs 2016,% of jobs,2016,records,"Truck transportation. Long-haul drivers are often paid by the mile, a form of piece rate."
 mine16,work,mine16,1,2,Work,Mining and drilling jobs 2016,% of jobs,2016,records,"Mining, quarrying, oil and gas."
-prod_occ,acs,prod_occ,1,1,Work,Production occupations,% of workers,2019-23,survey,"Residents working in production occupations (American Community Survey)."
+prod_occ,acs,prod_occ,1,1,Work,Production occupations,% of workers,2019-23,survey,Residents working in production occupations (American Community Survey).
 move_occ,acs,move_occ,1,1,Work,Transport and moving occupations,% of workers,2019-23,survey,"Drivers, warehouse and material movers (American Community Survey)."
 constr_occ,acs,constr_occ,1,1,Work,Construction and extraction occupations,% of workers,2019-23,survey,American Community Survey.
 lfp,acs,notlf,1,1,Work,Not in the labor force,% of ages 16+,2019-23,survey,"Neither working nor looking for work, including retirees (American Community Survey)."
@@ -22,6 +22,26 @@ foodinsec,chr,Food Insecurity,100,1,Economy,Food insecurity,%,2022,model,
 housecost,chr,Severe Housing Cost Burden,100,1,Economy,Severe housing cost burden,%,2019-23,survey,Households spending half or more of income on housing.
 homeown,chr,Homeownership,100,1,Economy,Homeownership,%,2019-23,survey,
 broadband,chr,Broadband Access,100,1,Economy,Broadband access,%,2019-23,survey,
+incchg,trends,incchg,1,1,Past 20 years,Real income change 2005-2023,%,2005-2023,model,"Change in median household income after inflation (Census SAIPE, CPI-U)."
+incshock,trends,incshock,1,1,Past 20 years,Real income change in the Great Recession,%,2007-2012,model,"Change in median household income after inflation (Census SAIPE, CPI-U)."
+inc05,trends,inc05,0.001,1,Past 20 years,Household income in 2005,$1000s of 2023 dollars,2005,model,Census SAIPE.
+povchg,trends,povchg,1,1,Past 20 years,Poverty rate change 2005-2023,points,2005-2023,model,Census SAIPE.
+unshock,trends,unshock,1,1,Past 20 years,Unemployment jump 2007-2010,points,2007-2010,records,Rise in the unemployment rate during the Great Recession (BLS).
+unlong,trends,unlong,1,1,Past 20 years,Average unemployment 2004-2023,%,2004-2023,records,Average of 20 yearly rates (BLS).
+foreclose,trends,foreclose,1,1,Past 20 years,Foreclosure rate 2007-08,% of mortgages,2007-2008,model,"HUD estimate of foreclosures started over 18 months. HUD modelled it from local house prices, high-cost loans and unemployment, scaled to state totals. Counties with under 50 mortgages are left out."
+late90,trends,late90,1,1,Past 20 years,Mortgages 90+ days late 2010,% of mortgages,2010,records,Share of mortgages seriously behind (CFPB). Published only for about 470 larger counties.
+hpicrash,trends,hpicrash,1,1,Past 20 years,House price change peak to 2012,%,2005-2012,records,"From the highest of 2005-07 to 2012, before inflation (FHFA index)."
+hpichg,trends,hpichg,1,1,Past 20 years,Real house price change 2005-2023,%,2005-2023,records,"After inflation (FHFA index, CPI-U)."
+evict,trends,evict,1,1,Past 20 years,Eviction filings,per 100 renter homes,2010-2018,model,"Yearly average, including repeat filings against one household (Eviction Lab estimates)."
+popchg,trends,popchg,1,1,Past 20 years,Population change 2005-2023,%,2005-2023,records,Census population estimates.
+netmig,trends,netmig,1,1,Past 20 years,Net migration 2010-2019,% of 2010 population,2010-2019,records,"People moving in minus people moving out, over nine years (Census)."
+gdpchg,trends,gdpchg,1,1,Past 20 years,Real local economy change 2005-2023,%,2005-2023,records,Change in county GDP after inflation (BEA). Merged Virginia areas share one value.
+homeval,trends,homeval,0.001,0,Past 20 years,Typical home value 2023,$1000s,2023,model,Zillow Home Value Index.
+debt07,trends,debt07,1,2,Past 20 years,Household debt to income 2007,ratio,2007,records,"Middle of the range published by the Federal Reserve, from credit reports. Mostly mortgages."
+debt23,trends,debt23,1,2,Past 20 years,Household debt to income 2023,ratio,2023,records,"Middle of the range published by the Federal Reserve, from credit reports. Mostly mortgages."
+transfer,trends,transfer,1,1,Past 20 years,Income from government benefits,% of income,2022,records,"Social Security, Medicare, Medicaid and other transfers as a share of all personal income (BEA)."
+transchg,trends,transchg,1,1,Past 20 years,Growth in reliance on benefits 2005-2022,points,2005-2022,records,"Rise in that share, partly from aging (BEA)."
+jail,trends,jail,1,0,Past 20 years,People in local jails,"per 100,000 ages 15-64",2015-2019,records,Vera Institute. Counties that hold people for other places look high.
 ba,acs,ba,1,1,Social,Bachelor's degree or more,% of ages 25+,2019-23,survey,American Community Survey.
 hs,chr,High School Completion,100,1,Social,High school completion,%,2019-23,survey,
 singlepar,chr,Children in Single-Parent Households,100,1,Social,Children in single-parent homes,%,2019-23,survey,
@@ -31,6 +51,8 @@ lonely,places,LONELINESS,1,1,Social,Loneliness,% of adults,2023,model,"CDC PLACE
 voter,chr,Voter Turnout,100,1,Social,Voter turnout,%,2020,records,
 teenbirth,chr,Teen Births,1,1,Social,Teen births,"per 1,000",2017-23,records,Females ages 15-19.
 homicide,injury,All_Homicide,1,1,Social,Homicide,"per 100,000",2019-24,records,"CDC county rates averaged over 2019-24, with CDC's modelled values where deaths are few."
+ec,trends,ec,1,4,Social,Friendships across class lines,index,2018-2022,records,"Economic connectedness: how many higher-income friends lower-income people have, from Facebook (Social Capital Atlas). 1 means an even share."
+volunteer,trends,volunteer,1,3,Social,Volunteering groups,% of users,2018-2022,records,Share of Facebook users in volunteering or activism groups (Social Capital Atlas).
 rural,chr,% Rural,100,1,People,Rural population,%,2020,records,
 density,acs,density,1,2,People,Population density,log10 per sq mi,2019-23,survey,
 age65,chr,% 65 and Older,100,1,People,Age 65 and older,%,2023,records,
@@ -75,3 +97,6 @@ sleep,places,SLEEP,1,1,Risks and care,Short sleep,% of adults,2022,model,"Under 
 uninsured,chr,Uninsured,100,1,Risks and care,Uninsured,% under 65,2022,model,
 mhprov,chr,Mental Health Providers,100000,0,Risks and care,Mental health providers,"per 100,000",2024,records,
 pm25,chr,Air Pollution: Particulate Matter,1,1,Risks and care,Fine particle air pollution,µg/m³,2020,model,
+twmeth,tweets,meth,1,1,Talk,Meth words on Twitter,per million words,2009-2015,records,"Meth, methhead, tweaker and similar words in a 10% Twitter sample. 2,040 counties."
+twpills,tweets,adderall,1,1,Talk,Adderall words on Twitter,per million words,2009-2015,records,"Adderall, addy, amphetamine and Vyvanse in a 10% Twitter sample. 2,040 counties."
+twopioid,tweets,opioid,1,1,Talk,Opioid words on Twitter,per million words,2009-2015,records,"Heroin, Percocet, oxycodone and similar words in a 10% Twitter sample. 2,040 counties."

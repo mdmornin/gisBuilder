@@ -8,8 +8,11 @@ The first case study asks whether places built on factory piece-rate pay have mo
 
 ## What the report does
 
-- **Atlas:** any measure, or two at once, on a zoomable county map that also rearranges into population bubbles or a UMAP similarity map. It has a guided tour and an overdose timeline for 1999–2024.
+- **Atlas:** any measure, or two at once, on a zoomable county map that also rearranges into population bubbles or a UMAP similarity map. It has a guided tour and plays overdose deaths, unemployment, real income and home values year by year.
 - **Correlation lab:** any two measures, with optional controls, within-state comparison and intervals from resampling states.
+- **Split the country:** overdose deaths since 1999 for the lowest and highest fifth of counties on any measure.
+- **How, and where, a link works:** build mediator models (piecework → income → meth use), moderator models (does the link depend on the kind of place?) and both at once, each explained in plain language.
+- **What papers and people talk about:** local news and state subreddits, scored by state and checked against survey and death records.
 - **Case study:** piece-rate pay and drug use, including an animated shuffle test.
 - **Your own data:** load a CSV with a `fips` column in the browser. Nothing is uploaded.
 
@@ -26,6 +29,20 @@ python -m venv .venv
 .venv/Scripts/python gisbuilder/casestudy.py 1000   # 1,000 shuffles, takes several minutes
 .venv/Scripts/python gisbuilder/build_report.py     # report.html
 .venv/Scripts/python tests/test_model.py            # checks the death model on simulated data
+```
+
+The mediator, moderator and text steps are separate:
+
+```
+.venv/Scripts/python gisbuilder/mediation.py        # reference results for the browser version
+.venv/Scripts/python gisbuilder/moderation.py
+.venv/Scripts/python gisbuilder/news.py             # samples 8 GB of GDELT files, keeps about 25 MB
+.venv/Scripts/python gisbuilder/reddit.py           # reads titles only from a public archive
+.venv/Scripts/python gisbuilder/tweets.py
+.venv/Scripts/python gisbuilder/text_scores.py
+.venv/Scripts/python tests/test_mediation.py
+.venv/Scripts/python tests/test_moderation.py
+.venv/Scripts/python gisbuilder/reel.py             # the vertical video in media/ (uses Windows fonts)
 ```
 
 To change only the page, edit `report/` and rerun `build_report.py`. That step still needs the downloads.
@@ -60,6 +77,20 @@ Counties follow the 2017 boundaries. `common.fips()` converts older and newer co
 | [SAMHSA NSDUH 2021–23](https://www.samhsa.gov/data/) | Drug use and serious mental illness, for 391 regions |
 | [Eckert, Fort, Schott and Yang](https://www.fpeckert.me/cbp/) | County jobs by industry, 1980 and 2016 |
 | [Carlson, Monthly Labor Review, May 1982](https://www.bls.gov/opub/mlr/1982/05/art3full.pdf) | Share of workers on incentive pay, by industry |
+| [Census SAIPE](https://www.census.gov/programs-surveys/saipe.html) and [population estimates](https://www.census.gov/programs-surveys/popest.html) | Household income and poverty 2005–23, population change, migration |
+| [USDA ERS, from BLS](https://www.ers.usda.gov/data-products/county-level-data-sets) | Unemployment 2000–23 |
+| [Federal Reserve](https://www.federalreserve.gov/releases/z1/dataviz/household_debt/county/map/) | Household debt to income, 1999 on |
+| [Bureau of Economic Analysis](https://www.bea.gov/data/by-place-county-metro-local) | County GDP, personal income, government benefits |
+| [FHFA](https://www.fhfa.gov/data/hpi) and [Zillow](https://www.zillow.com/research/data/) | House price change, typical home value |
+| [HUD](https://www.huduser.gov/portal/datasets/nsp_foreclosure_data.html) and [CFPB](https://www.consumerfinance.gov/data-research/mortgage-performance-trends/) | Modelled foreclosure rate 2007–08, late mortgages |
+| [Eviction Lab](https://evictionlab.org/) | Eviction filings |
+| [Vera Institute](https://github.com/vera-institute/incarceration-trends) | Jail population |
+| [Social Capital Atlas](https://socialcapital.org/) | Friendship across class, volunteering |
+| [World Bank](https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=US) | US consumer prices, for inflation |
+| [GDELT](https://www.gdeltproject.org/) with the [3DLNews](https://github.com/wm-newslab/3DLNews) outlet list | Local news tone and topics |
+| [Reddit archive on Hugging Face](https://huggingface.co/datasets/open-index/arctic) | State subreddit titles |
+| [County Tweet Lexical Bank](https://zenodo.org/records/4895623) | County word use on Twitter, 2009–15 |
+| [Library of Congress](https://www.loc.gov/collections/chronicling-america/) | Benzedrine in old newspapers |
 | [us-atlas](https://github.com/topojson/us-atlas) | County outlines |
 <!--/SOURCES-->
 
@@ -70,4 +101,7 @@ Counties with fewer than 10 deaths are left blank wherever CDC WONDER counts are
 - These are links between places. They do not show what happens to individuals.
 - Piece-rate exposure is an estimate: national pay practices by industry times local jobs. The figure for women's wear and other sewn goods (75%) is an assumption, set close to documented menswear.
 - NSDUH values belong to regions, so neighbouring counties share them.
+- Mediator and moderator models split up a statistical link. They cannot show that one thing causes another.
+- FRED does not allow scraping, so nothing here is taken from it. Series it carries were downloaded from the agencies that publish them.
+- Reddit text is used only as state totals. Usernames and post bodies are never fetched, and no title is published.
 - Many health measures are modelled from local demographics, so some links are partly built in.

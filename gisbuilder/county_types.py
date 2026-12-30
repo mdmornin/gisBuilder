@@ -16,7 +16,7 @@ from sklearn.metrics import adjusted_rand_score
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parent.parent
 GROUPS = ["Work", "Economy", "Social", "People", "Risks and care"]
-SKIP = {"piece80doc", "sewn80", "metal80", "piece16", "homicide", "inactive", "sleep", "support", "lonely", "pm25"}  # duplicates, outcomes, or missing for whole states
+SKIP = {"twmeth", "twpills", "twopioid", "piece80doc", "sewn80", "metal80", "piece16", "homicide", "inactive", "sleep", "support", "lonely", "pm25", "ec", "volunteer"}  # duplicates, outcomes, or missing for whole states
 
 
 def features():

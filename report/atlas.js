@@ -38,11 +38,11 @@ const Atlas = (() => {
   function breaks(l) { const b = []; for (let i = 1; i < 7; i++) { const v = l.q(i / 7); if (v > (b.length ? b[b.length - 1] : l.min)) b.push(v); } return b; }
   const cls = (b, v) => { let i = 0; while (i < b.length && v >= b[i]) i++; return i; };
   function bi(a, b) { const c = ["--bi0", "--biA", "--biB", "--biAB"].map(k => rgb(css(k))); return lerp(lerp(c[0], c[1], a / 2), lerp(c[2], c[3], a / 2), b / 2); }
-  const third = (l, v) => v < l.q(1 / 3) ? 0 : v < l.q(2 / 3) ? 1 : 2, OD = y => D.od.v[clamp(y, 0, D.od.v.length - 1)], odt = v => Math.sqrt(clamp(v / 31, 0, 1) * .97);
+  const third = (l, v) => v < l.q(1 / 3) ? 0 : v < l.q(2 / 3) ? 1 : 2, SE = () => D.series[$("selYear").value], OD = y => SE().v[clamp(y, 0, SE().v.length - 1)], odt = v => { const k = SE().ticks; let i = 0; while (i < k.length - 1 && v >= k[i + 1]) i++; const hi = k[i + 1] ?? k[i] * 1.0001; return clamp((i + clamp((v - k[i]) / (hi - k[i]), 0, 1) * (i < k.length - 1)) / (k.length - 1), 0, 1); };
   function colors(out) {
     const none = rgb(css("--none")), put = (i, c) => { out[3 * i] = c[0]; out[3 * i + 1] = c[1]; out[3 * i + 2] = c[2]; };
     if (colorBy === "types") { const c = TYPE.map(t => rgb(css(t))); for (let i = 0; i < N; i++) put(i, D.types.label[i] === null ? none : c[D.types.label[i]]); }
-    else if (play) { const y = Math.floor(play.y), f = play.y - y, a = OD(y), b = OD(y + 1), lut = [...Array(65)].map((_, i) => ramp(i / 64)); for (let i = 0; i < N; i++) put(i, a[i] === null || b[i] === null ? none : lut[Math.round(odt(a[i] + (b[i] - a[i]) * f) * 64)]); }
+    else if (play) { const y = Math.floor(play.y), f = play.y - y, a = OD(y), b = OD(y + 1), lut = [...Array(65)].map((_, i) => ramp(i / 64)); for (let i = 0; i < N; i++) put(i, a[i] === null || b[i] === null ? none : lut[Math.round(odt((a[i] + (b[i] - a[i]) * f) / SE().m) * 64)]); }
     else if (B) { const a = LAYER[A], b = LAYER[B], pal = [0, 1, 2].map(q => [0, 1, 2].map(p => bi(p, q))); for (let i = 0; i < N; i++) put(i, isNaN(a.x[i]) || isNaN(b.x[i]) ? none : pal[third(b, b.x[i])][third(a, a.x[i])]); }
     else { const l = LAYER[A], b = breaks(l), pal = [...Array(b.length + 1)].map((_, i) => ramp(b.length ? i / b.length : .5)); for (let i = 0; i < N; i++) put(i, isNaN(l.x[i]) ? none : pal[cls(b, l.x[i])]); }
   }
@@ -78,7 +78,7 @@ const Atlas = (() => {
       for (let i = 0; i < N; i++) { const lag = a.solid || b.solid ? (a.solid ? .3 : 0) : .1, e = ease(clamp((t - lag - .25 * morph.d[i]) / .45, 0, 1)), dx = b.px[i] - a.px[i], dy = b.py[i] - a.py[i], q = Math.sin(Math.PI * e) * (morph.d[i] - .5) * .35; here.px[i] = a.px[i] + dx * e - dy * q; here.py[i] = a.py[i] + dy * e + dx * q; here.r[i] = a.r[i] + (b.r[i] - a.r[i]) * e; }
       here.solid = a.solid && b.solid ? 1 : a.solid ? 1 - shrink : b.solid ? shrink : 0; if (morph.t >= 1) { here.px.set(b.px); here.py.set(b.py); here.r.set(b.r); here.solid = b.solid; morph = null; } live = true; }
     if (fly) { fly.t = Math.min(1, fly.t + dt / 1.1); const e = ease(fly.t); cam = { x: fly.a.x + (fly.b.x - fly.a.x) * e, y: fly.a.y + (fly.b.y - fly.a.y) * e, k: fly.a.k * (fly.b.k / fly.a.k) ** e }; if (fly.t >= 1) fly = null; live = true; }
-    if (play && play.on) { play.y += dt * 1.6; if (play.y >= D.od.years.length - 1) { play.y = D.od.years.length - 1; play.on = false; buttons(); } colors(cur); to.set(cur); year(); live = play.on; }
+    if (play && play.on) { play.y += dt * 1.6; if (play.y >= SE().years.length - 1) { play.y = SE().years.length - 1; play.on = false; buttons(); } colors(cur); to.set(cur); year(); live = play.on; }
     draw(); if (live) kick();
   }
   const seed = Array.from({ length: N }, (_, i) => (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1);
@@ -89,16 +89,17 @@ const Atlas = (() => {
 
   // ---------- legend, buttons, profile ----------
   const missing = (...l) => l.some(q => q && q.n < N) ? `<span><i class="sw" style="background:var(--none)"></i>${l.some(q => q && q.source === "wonder") ? "Fewer than 10 deaths, or no data" : "No data"}</span>` : "";
+  const missingAny = () => `<span><i class="sw" style="background:var(--none)"></i>No data</span>`;
   function legend() {
     const L = $("mapLegend"), a = LAYER[A], b = LAYER[B];
     if (colorBy === "types") L.innerHTML = D.types.names.map((t, i) => `<span><i class="sw" style="background:var(${TYPE[i]})"></i>${esc(t.name)}</span>`).join("");
-    else if (play) L.innerHTML = `<b>Drug overdose deaths per 100,000, all drugs</b><span class="ramp">${[0, 2, 5, 10, 15, 20, 30].map(v => `<span><i style="background:${str(ramp(odt(v === 30 ? 31 : v)))}"></i>${v}${v === 30 ? "+" : ""}</span>`).join("")}</span><span>1999–2016 smoothed by CDC; 2019–2024 from a newer file; none for 2017–18</span>`;
+    else if (play) { const q = SE(); L.innerHTML = `<b>${esc(q.name)}</b><span class="ramp">${q.ticks.map((v, i) => `<span><i style="background:${str(ramp(odt(v)))}"></i>${v}${i === q.ticks.length - 1 ? "+" : ""}</span>`).join("")}</span><span>${esc(q.note)}</span>${missingAny()}`; }
     else if (B) L.innerHTML = `<span class="bisq" aria-hidden="true">${[2, 1, 0].map(q => [0, 1, 2].map(p => `<i style="background:${str(bi(p, q))}"></i>`).join("")).join("")}</span><span><b>→ ${esc(a.label)}</b><br><b>↑ ${esc(b.label)}</b><br>Each split into lowest, middle and highest third of counties</span><span><i class="sw" style="background:var(--biAB)"></i>High on both</span>${missing(a, b)}`;
     else { const k = breaks(a); L.innerHTML = `<b>${esc(a.label)}</b><span class="ramp">${[a.min, ...k].map((v, i) => `<span><i style="background:${str(ramp(k.length ? i / k.length : .5))}"></i>${fmtv(a, v)}</span>`).join("")}</span><span>${esc(a.unit)}, ${esc(a.years)}. Each step starts at the value shown.</span>${missing(a)}`; }
     $("layerNote").textContent = play || colorBy === "types" ? "" : [a, b].filter(Boolean).map(l => `${l.label}: ${l.note || "County Health Rankings 2025."}${l.kind === "region" ? " Survey estimate for a region of several counties, so neighbours often share a value." : l.kind === "model" ? " Modelled, not counted." : ""}`).join(" ");
   }
-  function year() { $("yearBig").hidden = !play; if (play) { $("yearBig").textContent = D.od.years[Math.round(play.y)]; $("yearRange").value = play.y; } }
-  function buttons() { document.querySelectorAll("[data-arr]").forEach(b => b.setAttribute("aria-pressed", b.dataset.arr === mode)); $("btnTypes").setAttribute("aria-pressed", colorBy === "types"); $("btnPlay").textContent = play && play.on ? "❚❚ Pause" : "▶ Play 1999–2024"; $("yearRange").hidden = !play; year(); }
+  function year() { $("yearBig").hidden = !play; if (play) { $("yearBig").textContent = SE().years[Math.round(play.y)]; $("yearRange").value = play.y; } }
+  function buttons() { document.querySelectorAll("[data-arr]").forEach(b => b.setAttribute("aria-pressed", b.dataset.arr === mode)); $("btnTypes").setAttribute("aria-pressed", colorBy === "types"); $("btnPlay").textContent = play && play.on ? "❚❚ Pause" : "▶ Play the years"; $("yearRange").hidden = !play; if (play) $("yearRange").max = SE().years.length - 1; year(); }
   function set(a, b, keep) { if (a !== undefined) A = a; if (b !== undefined) B = b; if (!keep) { colorBy = "layer"; play = null; } $("selA").value = A; $("selB").value = B; paint(); buttons(); if (sel >= 0) profile(sel); save(); }
   function save() { try { history.replaceState(null, "", "#a=" + A + (B ? "&b=" + B : "")); } catch { } }
   const PROFILE = ["piece80", "fact80", "fact16", "meth", "stimdeath", "oddeath", "childpov", "income", "ba", "uninsured", "disability", "depress", "diabetes", "lifeexp"];
@@ -108,7 +109,7 @@ const Atlas = (() => {
     if (here.solid >= 1) { g.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < N; i++) { const b = box[i]; if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && g.isPointInPath(shapes[i], x, y)) return i; } return -1; }
     let best = -1, bd = 14 / (cam.k * S); for (let i = 0; i < N; i++) { const d = Math.hypot(here.px[i] - x, here.py[i] - y) - here.r[i]; if (d < bd && here.r[i]) { bd = d; best = i; } } return best; }
   function tipFor(i) { const row = l => `<br><span class="k">${esc(l.label)}</span> <b>${withUnit(l, l.x[i])}</b>`, t = D.types.label[i];
-    return `<b>${esc(place(i))}</b>` + (colorBy === "types" ? `<br>${t === null ? "not grouped" : esc(D.types.names[t].name)}` : play ? `<br><span class="k">Overdose deaths, ${D.od.years[Math.round(play.y)]}</span> <b>${(v => v == null ? "no data" : v > 30 ? "over 30" : "about " + v)(OD(Math.round(play.y))[i])}</b> per 100,000` : row(LAYER[A]) + (B ? row(LAYER[B]) : "")); }
+    return `<b>${esc(place(i))}</b>` + (colorBy === "types" ? `<br>${t === null ? "not grouped" : esc(D.types.names[t].name)}` : play ? `<br><span class="k">${esc(SE().name)}, ${SE().years[Math.round(play.y)]}</span> <b>${(v => v == null ? "no data" : (SE() === D.series.od && SE().years[Math.round(play.y)] < 2017 ? (v / SE().m >= 30 ? "over 30" : "about " + num(v / SE().m)) : num(v / SE().m)))(OD(Math.round(play.y))[i])}</b>` : row(LAYER[A]) + (B ? row(LAYER[B]) : "")); }
 
   let drag = null, moved = false;
   cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; moved = false; });
@@ -122,8 +123,9 @@ const Atlas = (() => {
   document.querySelectorAll("[data-z]").forEach(b => b.onclick = () => flyTo(b.dataset.z === "0" ? { x: W0 / 2, y: H0 / 2, k: 1 } : { ...cam, k: cam.k * (b.dataset.z === "+" ? 1.8 : 1 / 1.8) }));
   document.querySelectorAll("[data-arr]").forEach(b => b.onclick = () => { stop(); if (b.dataset.arr === "types" && !play) { colorBy = "types"; paint(); } arrange(b.dataset.arr); });
   $("btnTypes").onclick = () => { stop(); play = null; colorBy = colorBy === "types" ? "layer" : "types"; paint(); buttons(); };
-  $("btnPlay").onclick = () => { stop(); colorBy = "layer"; if (!play) play = { y: 0, on: true }; else if (play.on) play.on = false; else { if (play.y >= D.od.years.length - 1) play.y = 0; play.on = true; } if (still && play.on) { play.on = false; play.y = D.od.years.length - 1; } paint(true); buttons(); };
-  $("yearRange").max = D.od.years.length - 1; $("yearRange").oninput = e => { play = { y: +e.target.value, on: false }; paint(true); buttons(); };
+  $("btnPlay").onclick = () => { stop(); colorBy = "layer"; if (!play) play = { y: 0, on: true }; else if (play.on) play.on = false; else { if (play.y >= SE().years.length - 1) play.y = 0; play.on = true; } if (still && play.on) { play.on = false; play.y = SE().years.length - 1; } paint(true); buttons(); };
+  $("selYear").onchange = () => { stop(); colorBy = "layer"; play = { y: still ? SE().years.length - 1 : 0, on: !still }; paint(true); buttons(); };
+  $("yearRange").max = SE().years.length - 1; $("yearRange").oninput = e => { play = { y: +e.target.value, on: false }; paint(true); buttons(); };
   $("selA").onchange = e => { stop(); set(e.target.value); }; $("selB").onchange = e => { stop(); set(undefined, e.target.value); }; $("btnSwap").onclick = () => { if (B) set(B, A); };
   const idx = {}; for (let i = 0; i < N; i++) idx[place(i).toLowerCase()] = i;
   $("counties").innerHTML = D.names.map((_, i) => `<option value="${esc(place(i))}">`).join("");
@@ -136,7 +138,7 @@ const Atlas = (() => {
     ["Both at once", "Counties in the darkest shade (palest in dark mode) are in the top third of both. They cluster in Tennessee, Kentucky and Missouri, which can make the idea look right. Across all counties the two maps are unrelated.", () => { arrange("map"); set("piece80", "meth"); }],
     ["Every person counts the same", "Here each county is a bubble sized by population. The empty-looking West shrinks and the cities take over.", () => { set("stimdeath", ""); arrange("bubbles"); }],
     ["Counties that resemble each other", "Now geography is dropped. Counties sit near others with similar work, income, schooling and population. No drug or health data was used to place them.", () => { colorBy = "types"; play = null; paint(); arrange("types"); }],
-    ["A quarter century of overdoses", "New Mexico, Nevada and West Virginia darken first. By 2021 a third of all counties are above 30 deaths per 100,000, where the color scale stops.", () => { arrange("map"); colorBy = "layer"; play = { y: 0, on: !still }; if (still) play.y = D.od.years.length - 1; paint(true); buttons(); }]];
+    ["A quarter century of overdoses", "New Mexico, Nevada and West Virginia darken first. By 2021 a third of all counties are above 30 deaths per 100,000, where the color scale stops.", () => { arrange("map"); colorBy = "layer"; $("selYear").value = "od"; play = { y: 0, on: !still }; if (still) play.y = SE().years.length - 1; paint(true); buttons(); }]];
   function step(i) { if (i >= STOPS.length) return stop(); tour = i; $("story").hidden = false; $("storyText").innerHTML = `<b>${STOPS[i][0]}</b><br>${STOPS[i][1]}`; $("storyNext").textContent = i === STOPS.length - 1 ? "Done" : `Next (${i + 1} of ${STOPS.length})`; STOPS[i][2](); }
   function stop() { tour = null; $("story").hidden = true; }
   $("btnTour").onclick = () => step(0); $("storyNext").onclick = () => step(tour + 1); $("storyStop").onclick = stop;

@@ -25,6 +25,26 @@ SOURCES = {
     "od_history/nchs_1999_2016.csv": "https://data.cdc.gov/resource/p56q-jrxg.csv?$limit=200000",
     **{f"acs/{t}.dat": ACS.format(t) for t in ("b01003", "b15003", "b19013", "b23025", "c24010", "c24050")},
 }
+TRENDS = {
+    "trends/unemp_income.csv": "https://www.ers.usda.gov/media/5497/unemployment-and-median-household-income-for-the-united-states-states-and-counties-2000-23.csv",
+    "trends/late90.csv": "https://files.consumerfinance.gov/data/mortgage-performance/downloads/CountyMortgagesPercent-90-plusDaysLate-thru-2026-03.csv",
+    "trends/hpi_county.xlsx": "https://www.fhfa.gov/hpi/download/annual/hpi_at_county.xlsx",
+    "trends/nsp_foreclosure.xlsx": "https://www.huduser.gov/portal/sites/default/files/xls/Neighborhood_Foreclosure_Data.xlsx",
+    "trends/evictions.csv": "https://eviction-lab-data-downloads.s3.amazonaws.com/estimating-eviction-prevalance-across-us/county_eviction_estimates_2000_2018.csv",
+    "trends/social_capital.csv": "https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/ec896b64-c922-4737-b759-e4bd7f73b8cc/download/social_capital_county.csv",
+    "trends/jail.csv": "https://raw.githubusercontent.com/vera-institute/incarceration-trends/main/incarceration_trends_county.csv",
+    "trends/pop0010.csv": "https://www2.census.gov/programs-surveys/popest/datasets/2000-2010/intercensal/county/co-est00int-tot.csv",
+    "trends/pop1020.csv": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020-alldata.csv",
+    "trends/pop2023.csv": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/counties/totals/co-est2023-alldata.csv",
+    "trends/cpi_worldbank.json": "https://api.worldbank.org/v2/country/US/indicator/FP.CPI.TOTL?format=json&date=2000:2025&per_page=60",
+    "trends/zillow.csv": "https://files.zillowstatic.com/research/public_csvs/zhvi/County_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv",
+    "trends/fed_household_debt.zip": "https://www.federalreserve.gov/releases/z1/dataviz/download/zips/household-debt-by-county.zip",
+    **{f"trends/{t}.zip": f"https://apps.bea.gov/regional/zip/{t}.zip" for t in ("CAGDP1", "CAINC1", "CAINC35")},
+    **{f"saipe/est{y % 100:02d}.txt": f"https://www2.census.gov/programs-surveys/saipe/datasets/{y}/{y}-state-and-county/est{y % 100:02d}all.txt" for y in range(2005, 2024)},
+}
+TRENDS["text/outlets.json.gz"] = "https://raw.githubusercontent.com/wm-newslab/3DLNews/main/resources/usa_2016_2024_pu5e.json.gz"
+TRENDS["text/county_tweets.zip"] = "https://zenodo.org/api/records/4895623/files/csv.zip/content"
+SOURCES.update(TRENDS)
 BY_HAND = ["wonder/stimulants.csv", "wonder/synthetic_opioids.csv", "nsduh/2023-substate-shapefile-metadata.zip", "bls_mlr1982/art3full.pdf"]
 
 
@@ -34,7 +54,7 @@ def get(item):
     if out.exists() and "--force" not in sys.argv:
         return f"kept     {name}"
     out.parent.mkdir(parents=True, exist_ok=True)
-    req = urllib.request.Request(url, headers={"User-Agent": "gisBuilder/0.1 (research data fetcher)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; gisBuilder/0.1 research)"})
     tmp = out.with_suffix(out.suffix + ".part")
     with urllib.request.urlopen(req, timeout=600) as r, open(tmp, "wb") as f:
         head = True

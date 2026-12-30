@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from build_layers import load_catalog
 from common import RAW, ROOT
-from sources import incentive, industry_shares, jobs, nsduh_crosswalk, od_history
+from sources import incentive, industry_shares, home_values, jobs, nsduh_crosswalk, od_history, saipe, unemployment
 
 read = lambda p: (ROOT / p).read_text(encoding="utf-8")
 GRID = 20  # outline precision: 1/20 of a map unit, about 0.2 km
@@ -54,14 +54,19 @@ def pack():
         m = 10 ** int(r.digits); v = d[r.id]
         layers.append({"id": r.id, "label": r.label, "group": r.group, "unit": r.unit, "years": str(r.years), "kind": r.kind, "note": r.note, "digits": int(r.digits), "source": r.source,
                        "v": [None if np.isnan(x) else int(round(x * m)) for x in v]})
-    od = od_history().reindex(d.index)
+    (inc, _), un, zv, od = saipe(), unemployment(), home_values(), od_history()
+    ints = lambda t, m, name, note, ticks: {"name": name, "note": note, "ticks": ticks, "m": m, "years": [int(y) for y in t.columns], "v": [[None if np.isnan(a) else int(round(a * m)) for a in t.reindex(d.index)[y]] for y in t.columns]}
+    series = {"od": ints(od, 10, "Drug overdose deaths per 100,000, all drugs", "1999–2016 smoothed by CDC; 2019–2024 from a newer file; none for 2017–18", [0, 2, 5, 10, 15, 20, 30]),
+              "un": ints(un, 10, "Unemployment rate, %", "Bureau of Labor Statistics", [2, 4, 6, 8, 10, 12, 15]),
+              "inc": ints(inc / 1000, 1, "Median household income, $1000s of 2023 dollars", "Census SAIPE, after inflation", [30, 40, 50, 60, 70, 85, 110]),
+              "hv": ints(zv / 1000, 1, "Typical home value, $1000s of 2023 dollars", "Zillow, after inflation", [50, 100, 150, 200, 300, 450, 800])}
     ty, names = json.loads(read("data/types.json")), json.loads(read("data/reference/type_labels.json")); at = {f: i for i, f in enumerate(ty["fips"])}
     x = nsduh_crosswalk().sort_values("w").drop_duplicates("fips", keep="last").set_index("fips").region.reindex(d.index)
     t = incentive(); j = jobs(1980)[""]; nat = (industry_shares(1980).mul(j, axis=0).sum() / 100)
     pay = [{"name": r.industry, "pct": int(r.incentive_pct), "jobs": int(nat[r.industry]), "assumed": r.basis == "assumed"} for r in t.itertuples()]
     return {"fips": d.index.tolist(), "names": d.name.tolist(), "states": sorted(d.state.unique()), "state": [sorted(d.state.unique()).index(s) for s in d.state],
             "pop": [None if np.isnan(p) else int(p) for p in d["pop"]], "layers": layers, "geo": outlines(d.index.tolist()),
-            "od": {"years": [int(y) for y in od.columns], "v": [[None if np.isnan(a) else int(round(a)) for a in od[y]] for y in od.columns]},
+            "series": series, "text": json.loads((ROOT / "data/text_state.json").read_text(encoding="utf-8")) if (ROOT / "data/text_state.json").exists() else None,
             "region": pd.factorize(x)[0].tolist(),
             "types": {"names": names, "profiles": ty["profiles"], "label": [ty["label"][at[f]] if f in at else None for f in d.index], "inputs": ty["inputs"],
                       "xy": [[int(round(c * 1000)) for c in ty["xy"][at[f]]] if f in at else None for f in d.index]},
@@ -71,7 +76,7 @@ def pack():
 if __name__ == "__main__":
     from findings import fill
     D = pack(); body = fill(read("report/body.html"), D)
-    js = "".join(read(f"report/{n}.js") for n in ("core", "atlas", "lab", "story", "game", "main")).replace("/*__DATA__*/null", json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
+    js = "".join(read(f"report/{n}.js") for n in ("core", "atlas", "lab", "split", "mediate", "talk", "story", "game", "main")).replace("/*__DATA__*/null", json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     html = f"""<!doctype html>
 <html lang="en">
 <head>

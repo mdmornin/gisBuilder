@@ -1,6 +1,9 @@
 """Fill the {{name}} slots in report/body.html with numbers from the data, so the prose cannot drift from the results."""
+import json
 import re
 import numpy as np
+from common import ROOT
+import split as SP
 
 
 def fill(body, D):
@@ -18,8 +21,12 @@ def fill(body, D):
             x, y = (v - (np.bincount(s, v) / np.maximum(np.bincount(s), 1))[s] for v in (x, y))
         return f"{np.corrcoef(x, y)[0, 1]:+.2f}".replace("-", "\u2212")
     k = ~np.isnan(L["piece80"]) & ~np.isnan(L["meth"]); hi = k & (L["meth"] >= np.nanquantile(L["meth"], .9))
-    jobs = sum(p["jobs"] * p["pct"] / 100 for p in D["pay"]); z = np.array(K["shuffle"]["null"]); od = dict(zip(D["od"]["years"], D["od"]["v"]))
-    over = lambda y: np.mean([v >= 30 for v in od[y] if v is not None])
+    jobs = sum(p["jobs"] * p["pct"] / 100 for p in D["pay"]); z = np.array(K["shuffle"]["null"]); MED = json.loads((ROOT / "data/mediation.json").read_text(encoding="utf-8"))
+    TX = json.loads((ROOT / "data/text_state.json").read_text(encoding="utf-8")) if (ROOT / "data/text_state.json").exists() else None; tot = lambda k: f"{sum(r['n'] for r in TX[k]['state'].values()):,}" if TX else "?"
+    LL, OD = SP.load(); ck = lambda k, c: (lambda v: f"{v[0]:+.2f} (95% interval {v[1]:+.2f} to {v[2]:+.2f})".replace("-", "\u2212"))(TX[k]["checks"][c]) if TX else "?"; two = {"tmethn": f"{sum(r['meth'] * r['n'] for r in TX['reddit']['state'].values()) / 1000:.0f}" if TX else "?", "tnews": ck("news", "drug~oddeath"), "tmeth": ck("reddit", "meth~meth"), "ttone": ck("news", "tone~oddeath"), "newsn": tot("news"), "redditn": tot("reddit")}
+    for key, pre in (("ec", "ec"), ("unshock", "un")):
+        g_lo, g_hi = SP.split(LL, OD, key); two |= {f"{pre}{g}{str(y)[2:]}": f"{v[y]:.1f}" for g, v in (("l", g_lo), ("h", g_hi)) for y in (1999, 2024)}
+    ci = lambda v, c: f"{v:+.2f} (95% interval {c[0]:+.2f} to {c[1]:+.2f})".replace("-", "\u2212")
     V = {
         "n": f"{len(D['fips']):,}", "layers": len(D["layers"]), "raw": f"{K['stim'][0]['rr']:.2f}", "place": rr(K["stim"][2]), "main": rr(K["stim"][3]), "now": rr(K["stim"][4]), "fent": rr(K["fent"][3]),
         "meth0": rr(K["meth"][2]), "meth": rr(K["meth"][3]), "methnow": rr(K["meth"][4]), "nreg": K["meth"][0]["n"], "nco": f"{K['counts']['counties']:,}", "supp": f"{K['counts']['suppressed']:,}",
@@ -28,7 +35,8 @@ def fill(body, D):
         "loolo": f"{min(r['rr'] for r in K['loo']):.2f}", "loohi": f"{max(r['rr'] for r in K['loo']):.2f}", "nvar": len(K["variants"]),
         "rmeth": rho("piece80", "meth"), "rlife": rho("lifeexp", "stimdeath"), "rlifew": rho("lifeexp", "stimdeath", True), "rlfp": rho("lfp", "stimdeath"), "rfood": rho("foodinsec", "stimdeath"), "rba": rho("ba", "stimdeath"), "rsmi": rho("smi", "meth"), "rpiece": rho("piece80", "stimdeath"),
         "lowpiece": f"{np.mean(L['piece80'][hi] < .1) * 100:.0f}%", "pjobs": f"{jobs / 1e6:.1f} million", "assumed": f"{next(p['jobs'] * p['pct'] / 100 for p in D['pay'] if p['assumed']) / jobs * 100:.0f}%", "nind": len(D["pay"]),
-        "od03": f"{over(2003) * 100:.0f}%", "od21": f"{over(2021) * 100:.0f}%",
+        **two, "medind": ci(MED["stim_income"]["indirect"][0], MED["stim_income"]["ci"]["indirect"][0]), "medtot": ci(MED["stim_income"]["total"], MED["stim_income"]["ci"]["total"]), "shock": ci(MED["shock_od"]["total"], MED["shock_od"]["ci"]["total"]),
+        "fdis": ci(MED["foreclose_distress"]["total"], MED["foreclose_distress"]["ci"]["total"]), "wchg": rho("incchg", "stimdeath", True), "winc": rho("inc05", "stimdeath", True), "wun": rho("unlong", "stimdeath", True), "wchgod": rho("incchg", "oddeath", True),
     }
     out = re.sub(r"\{\{(\w+)\}\}", lambda m: str(V[m[1]]), body)
     unused = set(V) - set(re.findall(r"\{\{(\w+)\}\}", body))

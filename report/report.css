@@ -123,3 +123,9 @@ main { max-width: 1160px; }
 td.wrap { white-space: normal; text-align: left; min-width: 220px; } td.l, th.l { text-align: left; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 600px) { .story { position: static; max-width: none; border-width: 1px 0 0; border-radius: 0; box-shadow: none; } .pct { grid-template-columns: 110px 1fr 74px; } #yearBig { font-size: 28px; } .ramp span { width: 34px; } }
+@keyframes flow { to { stroke-dashoffset: -16; } }
+.flow { animation: flow 2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+[hidden] { display: none !important; }
+#medChecks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.cloud { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; line-height: 1.35; margin: 6px 0 12px; } #talkCard th { color: var(--ink2); font-weight: 500; text-align: right; padding: 3px 4px; } #talkCard td { padding: 3px 4px; border-top: 1px solid var(--grid); }

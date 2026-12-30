@@ -54,7 +54,7 @@ def schooling(new, old):
 
 
 def deaths(y):
-    main, job = collections.Counter(), collections.Counter()
+    main, job, place = collections.Counter(), collections.Counter(), collections.Counter()
     with subprocess.Popen(["unzip", "-p", str(fetch(NCHS.format(y), f"mort{y}us.zip"))], stdout=subprocess.PIPE) as p:
         for line in p.stdout:
             s = line.decode("latin-1")
@@ -71,13 +71,15 @@ def deaths(y):
             c = cause(s[145:149].strip()); codes = {s[i:i + 4].strip() for i in range(343, 443, 5)} if c == "od" else set()
             key = (y, age, s[68], race, schooling(s[62], s[60:62])); drugs = "".join(k for k, t in DRUGS.items() if t & codes)
             main[(*key, s[83], c, drugs)] += 1
+            if c == "od" and age != "NA":
+                place[(*key, s[83], s[82])] += 1  # 1 inpatient, 2 emergency room, 3 dead on arrival, 4 home, 5 hospice, 6 nursing home, 7 elsewhere, 9 unknown
             if y >= 2020:
                 job[(*key, s[805:809], s[809:811], c, drugs)] += 1
     head = ["year", "age", "sex", "race", "edu"]
-    for name, cols, t in (("d", ["marital"], main), ("occ", ["occ", "occ2"], job)):
+    for name, cols, t in (("d", ["marital", "cause", "drugs"], main), ("place", ["marital", "place"], place), ("occ", ["occ", "occ2", "cause", "drugs"], job)):
         if t:
             with open(OUT / f"{name}{y}.csv", "w", newline="") as f:
-                w = csv.writer(f); w.writerow([*head, *cols, "cause", "drugs", "n"]); w.writerows([*k, v] for k, v in t.items())
+                w = csv.writer(f); w.writerow([*head, *cols, "n"]); w.writerows([*k, v] for k, v in t.items())
     return y, sum(v for k, v in main.items() if k[6] == "od")
 
 

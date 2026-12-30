@@ -47,6 +47,8 @@ The mediator, moderator and text steps are separate:
 
 To change only the page, edit `report/` and rerun `build_report.py`. That step still needs the downloads.
 
+To refresh only the news, Reddit and old-newspaper results, run `text_scores.py` and then `build_report.py text`. It reuses the county data already in `report.html`, so it needs only the text downloads, the county outlines and the two overdose files. The news and Reddit scripts keep finished files, so running them again fetches only what failed.
+
 ### Files to save by hand
 
 | Save as | Where to get it |

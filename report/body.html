@@ -1,0 +1,83 @@
+<button class="toggle" id="themeBtn" type="button">Toggle theme</button>
+<h1>County Atlas: work, drugs and health in the United States</h1>
+<p class="lede">Overlay {{layers}} county measures from national surveys, death records and business counts, and test how they relate. The first case study asks whether places built on factory piece-rate pay have more methamphetamine use today.</p>
+<div class="tiles" id="tiles"></div>
+
+<section class="sec"><h2>Does piece-rate work go with amphetamine use?</h2>
+<div class="card answer" style="margin-top:12px"><p><b>At the county level, there is little sign of it.</b> Counties with more piece-rate factory jobs in 1980 do have somewhat more meth-type stimulant deaths today. That gap nearly disappears once counties are compared with others in the same state.</p>
+<p>This does not rule out an effect on individual workers. A study that followed the same people over time found <a href="https://repec.iza.org/dp14205.pdf">more alcohol and drug use among those on performance pay</a>. County averages can easily miss that.</p></div>
+<div class="findings" style="margin-top:12px">
+<div class="card finding"><b>The first look is suggestive</b>With rurality, age, race and other factory jobs held constant, each extra 10 points of piece-rate jobs goes with a higher stimulant death rate: a ratio of {{place}}.</div>
+<div class="card finding"><b>Within states, it fades</b>Comparing only counties in the same state, the ratio is {{main}}. A ratio of 1 means no link.</div>
+<div class="card finding"><b>Survey-reported meth use leans the same way, but weakly</b>The within-state ratio is {{meth}}. The interval includes no link at all.</div>
+<div class="card finding"><b>Nothing points to piece rates themselves</b>When the pay table was dealt out to industries at random, {{beat}} of the shuffled versions showed an equal or stronger link than the real one.</div>
+<div class="card finding"><b>One lead worth following: steel</b>Counties with more steel and foundry piecework have more fentanyl-type deaths within states: a ratio of {{steelf}}. This was one of {{nvar}} side checks, and it may reflect the collapse of steel towns, not how people were paid.</div>
+<div class="card finding"><b>What does track with stimulant deaths</b>Shorter life expectancy ({{rlife}}), more people out of the labor force ({{rlfp}}), food insecurity ({{rfood}}) and fewer college degrees ({{rba}}). Piece-rate exposure sits at {{rpiece}}. These are rank correlations, from −1 to +1.</div>
+</div></section>
+
+<section class="sec" id="atlas"><h2>The atlas</h2>
+<p class="desc">Pick a measure, and add a second to see where both are high. Hover for values, and click a county for its profile. The tour takes about a minute.</p>
+<div class="bar"><button class="chipbtn go" type="button" id="btnTour">Take the tour</button><button class="chipbtn" type="button" id="btnPlay">▶ Play 1999–2024</button><button class="chipbtn" type="button" id="btnTypes" aria-pressed="false">Color by county group</button><input type="range" id="yearRange" min="0" step="0.01" value="0" aria-label="Year" hidden></div>
+<div class="bar"><label>Show <select id="selA"></select></label><label>with <select id="selB"></select></label><button class="chipbtn" type="button" id="btnSwap">Swap</button><label>Find <input type="search" id="find" list="counties" placeholder="Harlan County, Kentucky" autocomplete="off"></label><datalist id="counties"></datalist></div>
+<div class="bar" role="group" aria-label="Arrangement"><button class="chipbtn" type="button" data-arr="map">Map</button><button class="chipbtn" type="button" data-arr="bubbles">Bubbles by population</button><button class="chipbtn" type="button" data-arr="types">By similarity (UMAP)</button></div>
+<div class="card mapwrap"><div class="stage"><canvas id="map" tabindex="0" role="img" aria-label="Interactive county map of the United States. Values for each county appear in the profile below, and medians for each measure are in the table of measures."></canvas><div id="yearBig" hidden></div>
+<div class="story" id="story" hidden><div id="storyText" aria-live="polite"></div><div class="bar"><button class="chipbtn" type="button" id="storyStop">Close</button><button class="chipbtn go" type="button" id="storyNext">Next</button></div></div>
+<div class="zoom"><button type="button" data-z="+" aria-label="Zoom in">+</button><button type="button" data-z="-" aria-label="Zoom out">−</button><button type="button" data-z="0" aria-label="Show the whole map">⤢</button></div></div>
+<div class="maplegend" id="mapLegend"></div></div>
+<p class="muted" style="font-size:12.5px;margin-top:8px" id="layerNote"></p>
+<p class="muted" style="font-size:12.5px">Double-click or use Ctrl and scroll to zoom, then drag to move.</p>
+<div class="card" id="profile" style="margin-top:12px"></div>
+<div class="card" style="margin-top:12px"><h3>Add your own data</h3><p style="font-size:14px;color:var(--ink-2)">Choose a CSV with a <b>fips</b> column (five-digit county codes) and one or more number columns. It is read in your browser and never uploaded.</p><label class="sr" for="csv">CSV file</label><input type="file" id="csv" accept=".csv,text/csv"><p class="read" id="csvMsg" aria-live="polite"></p></div></section>
+
+<section class="sec" id="lab"><h2>Correlation lab</h2>
+<p class="desc">Each dot is a county. Choose any two measures, then hold other factors constant and watch whether the link survives.</p>
+<div class="bar"><label>Across <select id="labX"></select></label><label>Up <select id="labY"></select></label><button class="chipbtn" type="button" id="labSwap">Swap</button><button class="chipbtn" type="button" id="labMap">Show both on the map</button></div>
+<div class="bar" role="group" aria-label="Hold constant"><span class="muted" style="font-size:13px">Hold constant:</span><span id="labCtl" class="bar" style="margin:0"></span></div>
+<div class="labgrid"><div class="card"><canvas id="scatter" style="width:100%;display:block" role="img" aria-label="Scatter plot of the two chosen measures. The result is stated in the text below."></canvas><p class="read" id="labRead" aria-live="polite"></p></div>
+<div class="card"><h3 id="rankHead"></h3><p class="muted" style="font-size:12.5px">Strongest first, with the same factors held constant. Click one to plot it.</p><div id="rankList"></div></div></div>
+<div class="bar" style="margin-top:12px"><span class="muted" style="font-size:13px">Try:</span><button class="chipbtn" type="button" data-lab="smi,meth">Mental illness and meth use</button><button class="chipbtn" type="button" data-lab="factloss,oddeath">Lost factories and overdoses</button><button class="chipbtn" type="button" data-lab="inactive,diabetes">Exercise and diabetes</button><button class="chipbtn" type="button" data-lab="voter,lifeexp">Voting and life expectancy</button><button class="chipbtn" type="button" data-lab="teeth,smoking">Smoking and lost teeth</button></div>
+<p class="muted" style="font-size:12.5px">A correlation between places is not proof of a cause, and it may not hold for the people living in them. Testing many pairs will also turn up some links by chance.</p></section>
+
+<section class="sec" id="case"><h2>The piece-rate case study</h2>
+<p class="desc">No survey records how each county's workers were paid. So this combines two sources: how common incentive pay was in {{nind}} industries, and how many people each county employed in those industries in 1980. Together they imply about {{pjobs}} piece-rate or bonus jobs.</p>
+<div class="card scroll"><h3>Where piece rates were used, 1973–80</h3><div id="pay"></div></div>
+<p class="muted" style="font-size:12.5px;margin-top:8px">The dashed bar is an assumption: no figure was found for women's wear and other sewn goods, so it was set close to menswear. It supplies {{assumed}} of the piece-rate jobs. Leaving it out gives a within-state ratio of {{doc}}.</p>
+<h3 style="margin-top:24px">The link, one step at a time</h3>
+<p class="desc">Each row adds a control to the row above. Dots right of 1 mean more deaths or use where piece-rate jobs were more common. Bars are 95% intervals.</p>
+<div class="card scroll"><div id="steps"></div></div>
+<p class="muted" style="font-size:12.5px;margin-top:8px">The last row also adjusts for today's poverty, income, education and employment. Factory decline may have caused some of those, so that row could hide a real effect.</p>
+<h3 style="margin-top:24px">The shuffle machine</h3>
+<p class="desc">Is it the piece rates, or just having certain factories? Each ball deals the pay table out to the wrong industries at random and runs the main model again. If piece rates mattered, the real table should beat most of the balls.</p>
+<div class="bar"><button class="chipbtn" type="button" id="shuf1">Drop one</button><button class="chipbtn go" type="button" id="shuf200">Drop 200</button><button class="chipbtn" type="button" id="shuf0">Start over</button></div>
+<div class="card"><canvas id="shuffle" style="width:100%;display:block" role="img" aria-label="Pile of shuffled results compared with the real pay table"></canvas><p class="read" id="shufRead" aria-live="polite"></p></div>
+<div style="margin-top:24px"><div><h3>More piecework, more deaths?</h3><div class="card scroll"><div id="dose"></div></div><p class="muted" style="font-size:12.5px;margin-top:8px">Counties grouped by the share of 1980 jobs on piece rates. A real effect should climb steadily.</p></div>
+<div style="margin-top:24px"><h3>Other kinds of paced or piece-paid work</h3><div class="card scroll"><div id="variants"></div></div><p class="muted" style="font-size:12.5px;margin-top:8px">Truckers are often paid by the mile. Meat plants set the pace by machine. Neither stands out.</p></div></div>
+<details><summary>Show all model results as a table</summary><div class="scroll" id="caseTable"></div></details>
+<div class="bar" style="margin-top:12px"><button class="chipbtn" type="button" data-show="piece80,meth">Map piecework with meth use</button><button class="chipbtn" type="button" data-show="metal80,fentdeath">Map steel piecework with fentanyl deaths</button></div></section>
+
+<section class="sec"><h2>Five kinds of county</h2>
+<p class="desc">Counties grouped by work, income, schooling and population. Drug use and health were left out, so the differences shown in the last line of each card are not built in. Arrows mark what sets each group apart.</p>
+<div class="profiles" id="types"></div></section>
+
+<section class="sec"><h2>Guess the map</h2>
+<p class="desc">One unlabeled map, four choices. The wrong answers are picked to be tempting.</p>
+<div class="labgrid"><div class="card"><canvas id="gameMap" style="width:100%;display:block" role="img" aria-label="Unlabeled county map"></canvas></div>
+<div class="card"><p id="gameMsg" aria-live="polite"></p><div class="opts" id="gameOpts"></div><div class="bar" style="margin:12px 0 0"><button class="chipbtn go" type="button" id="gameNext" hidden>Next map</button><span class="muted" id="gameScore" style="font-size:13px"></span></div></div></div></section>
+
+<section class="sec"><h2>Everything against everything</h2>
+<p class="desc">Red pairs rise together, blue pairs move in opposite directions. Click a square to open that pair in the lab.</p>
+<div class="legend"><span>−0.7</span><span class="grad" id="matGrad"></span><span>+0.7</span><span class="muted">rank correlation, unadjusted</span></div>
+<div class="card scroll" id="matrixWrap"><canvas id="matrix" style="cursor:pointer" role="img" aria-label="Grid of rank correlations between all measures. The lab above gives each value as text."></canvas></div></section>
+
+<section class="sec"><h2>Method and limitations</h2><div class="card method"><ul>
+<li><b>Exposure.</b> Incentive-pay shares come from <a href="https://www.bls.gov/opub/mlr/1982/05/art3full.pdf">Carlson, Monthly Labor Review, May 1982</a>, plus a <a href="https://fraser.stlouisfed.org/title/industry-wage-survey-men-s-boys-shirts-4611/industry-wage-survey-men-s-shirts-separate-trousers-may-1978-499535">1978 survey of trouser plants</a>. National shares were applied to every county, so real differences between plants are missed. This kind of error tends to pull results toward "no link".</li>
+<li><b>Jobs in 1980.</b> Census County Business Patterns, with hidden cells filled in by <a href="https://www.fpeckert.me/cbp/">Eckert, Fort, Schott and Yang</a>.</li>
+<li><b>Deaths.</b> CDC WONDER, 2018–24, for {{nco}} counties. "Meth-type stimulants" (ICD-10 T43.6) is mostly methamphetamine but includes other amphetamines. "Fentanyl-type" is T40.4. In {{supp}} counties there were fewer than 10 stimulant deaths. The exact number is hidden, so the model treats it as unknown, and the map leaves those counties gray.</li>
+<li><b>Drug use.</b> SAMHSA's National Survey on Drug Use and Health, 2021–23, reports small-area estimates for regions of one or more counties. Every county in a region shows the same value. The case study uses {{nreg}} regions, not counties, for these outcomes.</li>
+<li><b>Models.</b> Deaths use negative binomial regression, and survey use a weighted regression on log prevalence. Intervals allow for counties in the same state being alike. In simulated data with a known effect, the death model recovered it. Dropping any one of the eight largest industries leaves the main ratio between {{loolo}} and {{loohi}}.</li>
+<li><b>Timing.</b> Exposure is from 1980 and outcomes from about 2018–24. People have moved, and most of those factories have closed. An effect during the piecework years themselves would not show up here.</li>
+<li><b>Modelled health measures.</b> Diabetes, smoking, depression and similar figures are estimated partly from local demographics. Links between them, or with income and age, are partly built in.</li>
+<li><b>Overdose timeline.</b> 1999–2016 is a CDC series smoothed across counties and capped at 30 per 100,000. 2019–24 comes from a different CDC file. The jump between them is partly a change of method.</li>
+<li><b>Gaps.</b> Connecticut replaced its counties in 2022, so several measures are missing there. Kentucky and Pennsylvania lack some 2023 health estimates.</li>
+<li><b>Groups and UMAP.</b> k-means with five groups, chosen because random halves of the data agreed on them best. UMAP keeps similar counties close, but distances between far-apart clumps mean little.</li></ul></div>
+<details><summary>All {{layers}} measures, with sources</summary><div class="scroll" id="catalogue"></div></details></section>

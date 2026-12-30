@@ -1,0 +1,39 @@
+industry,survey,workers_k,incentive_pct,sic_1972,naics_2012,basis
+Meatpacking,5/79,104.3,10,2011,311611,surveyed
+Prepared meat,5/79,48.8,4,2013,311612,surveyed
+Flour and other grain mill,9/77,10.6,1,2041,311211,surveyed
+Candy and other confectionery,8/75,40.3,11,2065,311340 311352,surveyed
+Cigarettes,5/76,32.8,0,2111,3122,surveyed
+Cotton and manmade fiber textiles,8/80,288.5,30,2211 2221 2281 2282,31311 31321,surveyed
+Wool yarn and broadwoven fabric,8/80,13.1,25,2231 2283,,surveyed
+Textile dyeing and finishing,6/76,51.5,10,2261 2262,31331,surveyed
+Women's hosiery,7/76,23.8,63,2251,31511,surveyed
+Hosiery except women's,7/76,23.9,61,2252,,surveyed
+Men's and boys' shirts and nightwear,5/78,85.4,78,2321,31522,surveyed
+Men's and boys' suits and coats,4/79,61.4,75,2311,,surveyed
+Men's and boys' separate trousers,5/78,,74,2327,,surveyed
+Other sewn clothing (assumed),,,75,2322 2323 2328 2329 2331 2335 2337 2339 2341 2342 2361 2363 2369 2384 2385 2386,31521 31524 31528,assumed
+Wood household furniture,6/79,137.2,12,2511,337122,surveyed
+"Pulp, paper and paperboard mills",7/77,147.9,3,2611 2621 2631,3221,surveyed
+Corrugated and solid fiber boxes,3/76,61.9,25,2653,322211,surveyed
+Industrial chemicals,6/76,129.9,1,2812 2813 2816 2819 2865 2869,3251,surveyed
+Cellulosic fibers,8/76,10.8,2,2823,,surveyed
+Noncellulosic fibers,8/76,51.9,2,2824,32522,surveyed
+Paints and varnishes,11/76,27.6,0,2851,32551,surveyed
+Petroleum refining,4/76,63.3,1,2911,32411,surveyed
+Miscellaneous plastics,9/74,236.4,5,3079,3261,surveyed
+Leather tanning and finishing,3/73,16.7,44,3111,3161,surveyed
+Footwear,4/80,76.2,73,3142 3143 3144 3149,3162,surveyed
+Glass containers,5/80,54.5,12,3221,327213,surveyed
+Other pressed or blown glass,5/80,28.4,21,3229,327212,surveyed
+Brick and structural clay tile,9/80,11.7,18,3251,32712,surveyed
+Ceramic wall and floor tile,9/75,5.2,32,3253,,surveyed
+Clay refractories,9/80,6.3,20,3255,,surveyed
+Clay sewer pipe,9/75,4.3,24,3259,,surveyed
+Basic iron and steel,2/78,345.0,80,3312,3311,surveyed
+Grey iron foundries,9/79,108.3,19,3321,331511,surveyed
+Steel foundries,9/79,52.6,21,3324 3325,331512 331513,surveyed
+Nonferrous foundries,5/75,54.4,18,3361 3362 3369,33152,surveyed
+Fabricated structural metal,11/79,51.9,4,3441,332312,surveyed
+Motor vehicle parts,4/74,242.1,27,3714,3363,surveyed
+Motor vehicles,12/73,611.4,2,3711,3361,surveyed

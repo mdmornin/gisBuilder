@@ -1,0 +1,5 @@
+[{"name": "Factory towns", "desc": "Small and mid-sized Midwestern and Appalachian counties, mostly white, where factory work was and still is common."},
+ {"name": "Cities and suburbs", "desc": "Dense, better-paid, highly educated counties. A fifth of the counties, but three quarters of the people."},
+ {"name": "Northern plains and countryside", "desc": "Sparse farm and small-town counties with high turnout, homeownership and employment, and little factory history."},
+ {"name": "High-poverty South", "desc": "Rural Southern counties, many in the Black Belt, with deep poverty and the strongest history of piece-rate sewing work."},
+ {"name": "Southwest and tribal lands", "desc": "Texas, Oklahoma, New Mexico and California counties with more Hispanic and Native residents and the most people without insurance."}]

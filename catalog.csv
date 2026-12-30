@@ -1,0 +1,77 @@
+id,source,field,scale,digits,group,label,unit,years,kind,note
+piece80,work,piece80,1,2,Work,Piece-rate exposure 1980,% of jobs,1980,derived,"Estimated share of all jobs that were factory jobs on piece or bonus pay: 1980 jobs in 38 industries times each industry's share of production workers on incentive pay (BLS surveys, 1973-80). Women's wear and other sewn clothing are assumed at 75%, close to the 74-78% BLS found in menswear. Industries without a figure count as zero."
+piece80doc,work,piece80doc,1,2,Work,Piece-rate exposure 1980 (documented only),% of jobs,1980,derived,"The same measure without the assumed figure for women's wear and other sewn clothing."
+sewn80,work,sewn80,1,2,Work,Piece-rate exposure 1980: sewing and shoes,% of jobs,1980,derived,"The part of piece-rate exposure from textiles, hosiery, clothing, leather and footwear."
+metal80,work,metal80,1,2,Work,Piece-rate exposure 1980: steel and foundries,% of jobs,1980,derived,"The part of piece-rate exposure from basic steel and foundries. Steel incentives were mostly group plans, not individual piecework."
+fact80,work,fact80,1,1,Work,Factory jobs 1980,% of jobs,1980,records,"Manufacturing share of private jobs. Business counts with suppressed cells filled in by Eckert, Fort, Schott and Yang."
+piece16,work,piece16,1,2,Work,Piece-rate exposure 2016,% of jobs,2016,derived,"2016 jobs times the same 1973-80 incentive shares. It shows where the old piece-rate industries survive, not measured pay methods today."
+fact16,work,fact16,1,1,Work,Factory jobs 2016,% of jobs,2016,records,Manufacturing share of private jobs.
+factloss,work,factloss,1,1,Work,Factory job share lost 1980-2016,points,1980-2016,records,Drop in manufacturing's share of jobs. Positive means factories left.
+meat16,work,meat16,1,2,Work,Meat and poultry plants 2016,% of jobs,2016,records,"Animal slaughtering and processing, among the most machine-paced factory work."
+truck16,work,truck16,1,2,Work,Trucking jobs 2016,% of jobs,2016,records,"Truck transportation. Long-haul drivers are often paid by the mile, a form of piece rate."
+mine16,work,mine16,1,2,Work,Mining and drilling jobs 2016,% of jobs,2016,records,"Mining, quarrying, oil and gas."
+prod_occ,acs,prod_occ,1,1,Work,Production occupations,% of workers,2019-23,survey,"Residents working in production occupations (American Community Survey)."
+move_occ,acs,move_occ,1,1,Work,Transport and moving occupations,% of workers,2019-23,survey,"Drivers, warehouse and material movers (American Community Survey)."
+constr_occ,acs,constr_occ,1,1,Work,Construction and extraction occupations,% of workers,2019-23,survey,American Community Survey.
+lfp,acs,notlf,1,1,Work,Not in the labor force,% of ages 16+,2019-23,survey,"Neither working nor looking for work, including retirees (American Community Survey)."
+unemp,chr,Unemployment,100,1,Economy,Unemployment,%,2023,records,
+income,chr,Median Household Income,0.001,1,Economy,Median household income,$1000s,2023,survey,
+childpov,chr,Children in Poverty,100,1,Economy,Children in poverty,%,2023,survey,
+inequality,chr,Income Inequality,1,2,Economy,Income inequality,80/20 ratio,2019-23,survey,Income at the 80th percentile divided by income at the 20th.
+foodinsec,chr,Food Insecurity,100,1,Economy,Food insecurity,%,2022,model,
+housecost,chr,Severe Housing Cost Burden,100,1,Economy,Severe housing cost burden,%,2019-23,survey,Households spending half or more of income on housing.
+homeown,chr,Homeownership,100,1,Economy,Homeownership,%,2019-23,survey,
+broadband,chr,Broadband Access,100,1,Economy,Broadband access,%,2019-23,survey,
+ba,acs,ba,1,1,Social,Bachelor's degree or more,% of ages 25+,2019-23,survey,American Community Survey.
+hs,chr,High School Completion,100,1,Social,High school completion,%,2019-23,survey,
+singlepar,chr,Children in Single-Parent Households,100,1,Social,Children in single-parent homes,%,2019-23,survey,
+socassoc,chr,Social Associations,1,1,Social,Membership organizations,"per 10,000",2022,records,"Civic, religious, sports and other membership associations."
+support,places,EMOTIONSPT,1,1,Social,Lacks social and emotional support,% of adults,2023,model,"CDC PLACES estimate from the BRFSS survey, in states that asked the question."
+lonely,places,LONELINESS,1,1,Social,Loneliness,% of adults,2023,model,"CDC PLACES estimate from the BRFSS survey, in states that asked the question."
+voter,chr,Voter Turnout,100,1,Social,Voter turnout,%,2020,records,
+teenbirth,chr,Teen Births,1,1,Social,Teen births,"per 1,000",2017-23,records,Females ages 15-19.
+homicide,injury,All_Homicide,1,1,Social,Homicide,"per 100,000",2019-24,records,"CDC county rates averaged over 2019-24, with CDC's modelled values where deaths are few."
+rural,chr,% Rural,100,1,People,Rural population,%,2020,records,
+density,acs,density,1,2,People,Population density,log10 per sq mi,2019-23,survey,
+age65,chr,% 65 and Older,100,1,People,Age 65 and older,%,2023,records,
+black,chr,% Non-Hispanic Black,100,1,People,Black residents,%,2023,records,
+hispanic,chr,% Hispanic,100,1,People,Hispanic residents,%,2023,records,
+native,chr,% American Indian or Alaska Native,100,1,People,American Indian or Alaska Native residents,%,2023,records,
+white,chr,% Non-Hispanic White,100,1,People,White residents,%,2023,records,Non-Hispanic white.
+meth,nsduh,METAMYR,1,2,Drug use,Methamphetamine use,% of ages 12+,2021-23,region,Used in the past year.
+cocaine,nsduh,COCYR,1,2,Drug use,Cocaine use,% of ages 12+,2021-23,region,Used in the past year.
+heroin,nsduh,HERYR,1,2,Drug use,Heroin use,% of ages 18+,2021-23,region,Used in the past year.
+opmisuse,nsduh,OPINMYR,1,2,Drug use,Opioid misuse,% of ages 12+,2021-23,region,Past year.
+cannabis,nsduh,MRJMON,1,1,Drug use,Cannabis use,% of ages 12+,2021-23,region,Used in the past month.
+halluc,nsduh,HALLUYR,1,2,Drug use,Hallucinogen use,% of ages 12+,2021-23,region,Used in the past year.
+dud,nsduh,UD5ILAN,1,1,Drug use,Drug use disorder,% of ages 12+,2021-23,region,Past year.
+aud,nsduh,UDYR5AL,1,1,Drug use,Alcohol use disorder,% of ages 12+,2021-23,region,Past year.
+binge,chr,Excessive Drinking,100,1,Drug use,Excessive drinking,% of adults,2022,model,"Modelled from the BRFSS survey (County Health Rankings), age-adjusted."
+smoking,chr,Adult Smoking,100,1,Drug use,Smoking,% of adults,2022,model,"Modelled from the BRFSS survey (County Health Rankings), age-adjusted."
+stimdeath,wonder,stimulants,1,1,Overdose deaths,Meth-type stimulant deaths,"per 100,000 a year",2018-24,records,"Overdose deaths involving psychostimulants (ICD-10 T43.6), mostly methamphetamine. Many also involve fentanyl. Counties with fewer than 10 deaths are not shown, and rates from 10-19 deaths are unreliable."
+fentdeath,wonder,synthetic_opioids,1,1,Overdose deaths,Fentanyl-type opioid deaths,"per 100,000 a year",2018-24,records,"Overdose deaths involving synthetic opioids (ICD-10 T40.4), mostly fentanyl. Counties with fewer than 10 deaths are not shown, and rates from 10-19 deaths are unreliable."
+oddeath,injury,Drug_OD,1,1,Overdose deaths,All drug overdose deaths,"per 100,000",2019-24,records,"CDC county rates averaged over 2019-24, with CDC's modelled values where deaths are few."
+smi,nsduh,SMIPY,1,1,Mental health,Serious mental illness,% of adults,2021-23,region,Past year.
+suithink,nsduh,SUITHKY,1,1,Mental health,Serious thoughts of suicide,% of adults,2021-23,region,Past year.
+suicide,injury,All_Suicide,1,1,Mental health,Suicide,"per 100,000",2019-24,records,"CDC county rates averaged over 2019-24, with CDC's modelled values where deaths are few."
+depress,places,DEPRESSION,1,1,Mental health,Depression,% of adults,2023,model,"CDC PLACES estimate from the BRFSS survey, age-adjusted. Kentucky and Pennsylvania have no 2023 data."
+distress,chr,Frequent Mental Distress,100,1,Mental health,Frequent mental distress,% of adults,2022,model,"Modelled from the BRFSS survey (County Health Rankings), age-adjusted."
+diabetes,chr,Diabetes Prevalence,100,1,Disease,Diabetes,% of adults,2022,model,"Modelled from the BRFSS survey (County Health Rankings), age-adjusted."
+obesity,chr,Adult Obesity,100,1,Disease,Obesity,% of adults,2022,model,"Modelled from the BRFSS survey (County Health Rankings), age-adjusted."
+bp,places,BPHIGH,1,1,Disease,High blood pressure,% of adults,2023,model,"CDC PLACES estimate from the BRFSS survey, age-adjusted. Kentucky and Pennsylvania have no 2023 data."
+chd,places,CHD,1,1,Disease,Coronary heart disease,% of adults,2023,model,"CDC PLACES estimate from the BRFSS survey, age-adjusted. Kentucky and Pennsylvania have no 2023 data."
+stroke,places,STROKE,1,1,Disease,Stroke,% of adults,2023,model,"CDC PLACES estimate from the BRFSS survey, age-adjusted. Kentucky and Pennsylvania have no 2023 data."
+copd,places,COPD,1,1,Disease,COPD,% of adults,2023,model,"CDC PLACES estimate from the BRFSS survey, age-adjusted. Kentucky and Pennsylvania have no 2023 data."
+asthma,places,CASTHMA,1,1,Disease,Asthma,% of adults,2023,model,"CDC PLACES estimate from the BRFSS survey, age-adjusted. Kentucky and Pennsylvania have no 2023 data."
+arthritis,places,ARTHRITIS,1,1,Disease,Arthritis,% of adults,2023,model,"CDC PLACES estimate from the BRFSS survey, age-adjusted. Kentucky and Pennsylvania have no 2023 data."
+cancer,places,CANCER,1,1,Disease,Cancer (ever),% of adults,2023,model,"CDC PLACES estimate from the BRFSS survey, age-adjusted. Excludes most skin cancers. Kentucky and Pennsylvania have no 2023 data."
+teeth,places,TEETHLOST,1,1,Disease,All teeth lost,% of ages 65+,2022,model,"CDC PLACES estimate from the BRFSS survey, age-adjusted."
+disability,places,DISABILITY,1,1,Disease,Any disability,% of adults,2023,model,"CDC PLACES estimate from the BRFSS survey, age-adjusted. Kentucky and Pennsylvania have no 2023 data."
+hiv,chr,HIV Prevalence,1,0,Disease,HIV,"per 100,000",2022,records,Ages 13 and older living with diagnosed HIV.
+sti,chr,Sexually Transmitted Infections,1,0,Disease,Chlamydia,"per 100,000",2022,records,Newly diagnosed cases.
+lifeexp,chr,Life Expectancy,1,1,Disease,Life expectancy,years,2020-22,records,
+inactive,chr,Physical Inactivity,100,1,Risks and care,No leisure-time exercise,% of adults,2022,model,"Modelled from the BRFSS survey (County Health Rankings), age-adjusted."
+sleep,places,SLEEP,1,1,Risks and care,Short sleep,% of adults,2022,model,"Under 7 hours. CDC PLACES estimate from the BRFSS survey, age-adjusted."
+uninsured,chr,Uninsured,100,1,Risks and care,Uninsured,% under 65,2022,model,
+mhprov,chr,Mental Health Providers,100000,0,Risks and care,Mental health providers,"per 100,000",2024,records,
+pm25,chr,Air Pollution: Particulate Matter,1,1,Risks and care,Fine particle air pollution,µg/m³,2020,model,

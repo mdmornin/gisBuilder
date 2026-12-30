@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+# Downloads are large and some carry data-use terms (CDC WONDER). Rebuild them with fetch.py and the README steps.
+data/raw/
+data/interim/
+# Your own layers stay private unless you remove this line
+data/user/*
+!data/user/.gitkeep

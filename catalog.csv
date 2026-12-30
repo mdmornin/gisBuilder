@@ -104,6 +104,17 @@ white,chr,% Non-Hispanic White,100,1,People,White residents,%,2023,records,Non-H
 foreign,acs_social,foreign,1,1,People,Born abroad,% of residents,2019-23,survey,Foreign-born residents. American Community Survey.
 limenglish,chr,% Not Proficient in English,100,1,People,Speaks little English,% of residents,2019-23,survey,"County Health Rankings, from the American Community Survey."
 veterans,acs_social,veterans,1,1,People,Veterans,% of adults,2019-23,survey,American Community Survey.
+aud,nsduh,UDYR5AL,1,1,Alcohol,Alcohol use disorder,% of ages 12+,2021-23,region,Past year.
+binge,chr,Excessive Drinking,100,1,Alcohol,Excessive drinking,% of adults,2022,model,"Modelled from the BRFSS survey (County Health Rankings), age-adjusted."
+alcmon,nsduh,ALCMON,1,1,Alcohol,Drank alcohol in the past month,% of ages 12+,2021-23,region,SAMHSA survey estimate for the region the county is in. Any drinking at all.
+bingens,nsduh,BNGDRK,1,1,Alcohol,Binge drinking (survey regions),% of ages 12+,2021-23,region,"SAMHSA survey estimate for the region the county is in. Five or more drinks on one occasion for men, four for women, in the past month."
+youthbinge,nsduh,UBNGDRK,1,1,Alcohol,"Binge drinking, ages 12-20",% of ages 12-20,2021-23,region,SAMHSA survey estimate for the region the county is in. Past month.
+riskbinge,nsduh,GRSKBNG,1,1,Alcohol,Sees weekly binge drinking as a great risk,% of ages 12+,2021-23,region,SAMHSA survey estimate for the region the county is in. Five or more drinks once or twice a week.
+alcdeath,drugs,alcdeath,1,1,Alcohol,Deaths caused by alcohol,"per 100,000 a year",2018-24,derived,"Liver disease, dependence, poisoning and other causes due to alcohol alone. Crashes, falls and cancers are not included. Estimated from yearly CDC WONDER counts, treating hidden counts as 1 to 9 deaths. The 2024 counts were provisional, about 5% short. Small counties are drawn toward their state. Counties not certain to have had 10 deaths are not shown. Not adjusted for age."
+alcchg,drugs,alcchg,1,1,Alcohol,Rise in deaths caused by alcohol,"more per 100,000 a year",1999-2005 to 2018-24,derived,"Rate in 2018-24 minus rate in 1999-2005, estimated the same way. Partly reflects an aging population."
+drunkdrive,drugs,drunkdrive,1,1,Alcohol,Drunk-driving deaths,"per 100,000 a year",2019-24,records,"Deaths in crashes with a driver at or over 0.08 blood alcohol, by where the crash happened (NHTSA FARS, with its estimates for untested drivers). Counties with highways and few residents look high. Under 5,000 residents: left out."
+drunkshare,chr,Alcohol-Impaired Driving Deaths,100,0,Alcohol,Driving deaths involving alcohol,% of driving deaths,2018-22,records,County Health Rankings. Very uncertain in small counties.
+bars,drugs,bars,1,1,Alcohol,Bars,"per 10,000 residents",2016,records,Census business counts. 2016 is the last year with every county published. Restaurants that serve alcohol are not counted.
 meth,nsduh,METAMYR,1,2,Drug use,Methamphetamine use,% of ages 12+,2021-23,region,Used in the past year.
 cocaine,nsduh,COCYR,1,2,Drug use,Cocaine use,% of ages 12+,2021-23,region,Used in the past year.
 heroin,nsduh,HERYR,1,2,Drug use,Heroin use,% of ages 18+,2021-23,region,Used in the past year.
@@ -111,12 +122,17 @@ opmisuse,nsduh,OPINMYR,1,2,Drug use,Opioid misuse,% of ages 12+,2021-23,region,P
 cannabis,nsduh,MRJMON,1,1,Drug use,Cannabis use,% of ages 12+,2021-23,region,Used in the past month.
 halluc,nsduh,HALLUYR,1,2,Drug use,Hallucinogen use,% of ages 12+,2021-23,region,Used in the past year.
 dud,nsduh,UD5ILAN,1,1,Drug use,Drug use disorder,% of ages 12+,2021-23,region,Past year.
-aud,nsduh,UDYR5AL,1,1,Drug use,Alcohol use disorder,% of ages 12+,2021-23,region,Past year.
-binge,chr,Excessive Drinking,100,1,Drug use,Excessive drinking,% of adults,2022,model,"Modelled from the BRFSS survey (County Health Rankings), age-adjusted."
 smoking,chr,Adult Smoking,100,1,Drug use,Smoking,% of adults,2022,model,"Modelled from the BRFSS survey (County Health Rankings), age-adjusted."
+illother,nsduh,IEMMON,1,2,Drug use,Illicit drugs other than cannabis,% of ages 12+,2021-23,region,SAMHSA survey estimate for the region the county is in. Used in the past month. Includes misused prescription drugs.
+pillmis,nsduh,PNRNMYR,1,2,Drug use,Prescription pain pill misuse,% of ages 12+,2021-23,region,SAMHSA survey estimate for the region the county is in. Past year.
+oud,nsduh,UD5OPAN,1,2,Drug use,Opioid use disorder,% of ages 12+,2021-23,region,SAMHSA survey estimate for the region the county is in. Past year. Heroin or prescription opioids.
+sud,nsduh,UD5IAAN,1,1,Drug use,Alcohol or drug use disorder,% of ages 12+,2021-23,region,"SAMHSA survey estimate for the region the county is in. Past year, either kind."
+tobacco,nsduh,TOBMON,1,1,Drug use,Tobacco use,% of ages 12+,2021-23,region,SAMHSA survey estimate for the region the county is in. Past month. Vaping is not counted.
 stimdeath,wonder,stimulants,1,1,Overdose deaths,Meth-type stimulant deaths,"per 100,000 a year",2018-24,records,"Overdose deaths involving psychostimulants (ICD-10 T43.6), mostly methamphetamine. Many also involve fentanyl. Counties with fewer than 10 deaths are not shown, and rates from 10-19 deaths are unreliable."
 fentdeath,wonder,synthetic_opioids,1,1,Overdose deaths,Fentanyl-type opioid deaths,"per 100,000 a year",2018-24,records,"Overdose deaths involving synthetic opioids (ICD-10 T40.4), mostly fentanyl. Counties with fewer than 10 deaths are not shown, and rates from 10-19 deaths are unreliable."
 oddeath,injury,Drug_OD,1,1,Overdose deaths,All drug overdose deaths,"per 100,000",2019-24,records,"CDC county rates averaged over 2019-24, with CDC's modelled values where deaths are few."
+od25,drugs,od25,1,1,Overdose deaths,All drug overdose deaths in 2025,"per 100,000",2025,records,"CDC provisional county counts. Counties with fewer than 10 deaths are not shown, and rates from 10-19 deaths are unreliable. Not adjusted for age."
+odchg,drugs,odchg,1,0,Overdose deaths,Change in overdose deaths 2023-2025,%,2023-2025,records,"CDC provisional counts, for counties with at least 20 deaths in both years. Small counties jump around by chance."
 smi,nsduh,SMIPY,1,1,Mental health,Serious mental illness,% of adults,2021-23,region,Past year.
 suithink,nsduh,SUITHKY,1,1,Mental health,Serious thoughts of suicide,% of adults,2021-23,region,Past year.
 suicide,injury,All_Suicide,1,1,Mental health,Suicide,"per 100,000",2019-24,records,"CDC county rates averaged over 2019-24, with CDC's modelled values where deaths are few."
@@ -147,6 +163,9 @@ dentists,chr,Dentists,100000,0,Risks and care,Dentists,"per 100,000",2022,record
 prevstay,chr,Preventable Hospital Stays,1,0,Risks and care,Preventable hospital stays,"per 100,000 on Medicare",2022,records,Stays that good outpatient care can often prevent (County Health Rankings).
 rx12,sdoh,rx12,1,0,Risks and care,Opioid prescriptions 2012,per 100 residents,2012,records,"The national peak year. Prescriptions filled at pharmacies in the county, so a county with a regional pharmacy can look high (CDC)."
 rx23,sdoh,rx23,1,0,Risks and care,Opioid prescriptions 2023,per 100 residents,2023,records,"Prescriptions filled at pharmacies in the county (CDC, from a University of Minnesota copy)."
+pills,drugs,pills,1,0,Risks and care,Pain pills shipped,per resident a year,2006-14,records,Oxycodone and hydrocodone pills sent to pharmacies and practices (DEA records obtained by the Washington Post). A county with a pharmacy that serves a wide area looks high.
+txcenters,drugs,txcenters,1,1,Risks and care,Drug and alcohol treatment centers,"per 100,000",2026,records,"Listed on SAMHSA's findtreatment.gov in December 2026. A count of places, not of open beds."
+txmed,drugs,txmed,1,1,Risks and care,Treatment centers with methadone or buprenorphine,"per 100,000",2026,records,"Centers that use either medicine for opioid addiction (findtreatment.gov, December 2026). Doctors who prescribe it in their own offices are not counted."
 twmeth,tweets,meth,1,1,Talk,Meth words on Twitter,per million words,2009-2015,records,"Meth, methhead, tweaker and similar words in a 10% Twitter sample. 2,040 counties."
 twpills,tweets,adderall,1,1,Talk,Adderall words on Twitter,per million words,2009-2015,records,"Adderall, addy, amphetamine and Vyvanse in a 10% Twitter sample. 2,040 counties."
 twopioid,tweets,opioid,1,1,Talk,Opioid words on Twitter,per million words,2009-2015,records,"Heroin, Percocet, oxycodone and similar words in a 10% Twitter sample. 2,040 counties."

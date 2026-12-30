@@ -46,6 +46,40 @@
 <details><summary>Show the schooling figures as a table</summary><div class="scroll" id="clTable"></div></details>
 <p class="muted" style="font-size:12.5px;margin-top:8px">Schooling stands in for class here, because certificates do not record income. The figures show who dies, not why. Addiction can cut short schooling and work as well as follow from having less of them.</p></section>
 
+<section class="sec" id="alcohol"><h2>Alcohol and other drugs</h2>
+<div class="card answer" style="margin-top:12px"><p><b>Alcohol kills about {{stot25}} Americans a year outright, and its class gap has not moved.</b> People ages 25 to 64 without a college degree died of it at {{sg06}} times the graduate rate in 2006 and {{sg25}} times in 2025. For drug overdoses, that gap went from {{so06}} to {{so25}} times.</p>
+<p>These are deaths where alcohol was the cause itself: liver disease, dependence and poisoning. Crashes, falls, violence and cancers that alcohol contributed to are not counted here.</p></div>
+
+<h3 style="margin-top:24px">Who dies, substance by substance</h3>
+<p class="desc">Deaths per 100,000 people ages 25 to 64, by schooling. One overdose death can involve several drugs, so it can appear under more than one.</p>
+<div class="bar"><label>Show <select id="sbKey"></select></label></div>
+<div class="card"><div id="sbLines"></div><p class="read" id="sbRead" aria-live="polite"></p></div>
+
+<h3 style="margin-top:24px">Two epidemics, two different class gaps</h3>
+<p class="desc">How many times the graduate death rate people without a degree have. At 1, both would die at the same rate.</p>
+<div class="card"><div id="sbGapLeg"></div><div id="sbGap"></div></div>
+<div class="findings" style="margin-top:12px">
+<div class="card finding"><b>Alcohol deaths rose for everyone</b>Between 2006 and 2025 the rate rose {{supno}} without a degree, from {{sno06}} to {{sno25}} per 100,000, and {{supba}} with one, from {{sba06}} to {{sba25}}. It peaked in 2021, at {{sno21}} and {{sba21}}.</div>
+<div class="card finding"><b>This helps explain the overdose gap</b>If people without a degree had simply become worse off as a group, their alcohol deaths should have pulled away too. They did not. That points toward the drugs and who was exposed to them, though it is not proof.</div>
+<div class="card finding"><b>Native Americans carry the heaviest toll</b>Among American Indian and Alaska Native people who did not finish high school, alcohol kills {{saian}} per 100,000 a year. For white people it is {{swlo}} and for Black people {{sblo}}. Even Native graduates, at {{saiba}}, die at four times the rate of white graduates, at {{swba}}.</div>
+</div>
+
+<h3 style="margin-top:24px">Richer places drink more. Poorer places die more.</h3>
+<p class="desc">Regions of the national drug survey, in five groups of equal population from lowest to highest income.</p>
+<div class="two"><div class="card"><h3>Drank in the past month, % of ages 12+</h3><div id="sbDrink"></div></div><div class="card"><h3>Deaths caused by alcohol per 100,000</h3><div id="sbDie"></div></div></div>
+<p class="read" style="max-width:780px">In the poorest fifth {{sdr0}} had a drink in the past month, against {{sdr4}} in the richest. The poorest fifth has {{sbinge}} the binge drinking of the richest and {{saud}} the alcohol use disorder, but {{sdie}} the alcohol deaths. Researchers call this the alcohol harm paradox. These place figures are not adjusted for age.</p>
+<div class="bar"><button class="chipbtn" type="button" data-show="alcmon,alcdeath">Map drinking with alcohol deaths</button><button class="chipbtn" type="button" data-show="alcdeath,oddeath">Map alcohol deaths with overdose deaths</button></div>
+
+<h3 style="margin-top:24px">The same jobs top both lists</h3>
+<p class="desc">Average yearly deaths per 100,000 ages 25 to 64, 2021 to 2025, by usual job. Alcohol kills {{scon}} per 100,000 construction workers and {{sfood}} food workers, against {{sedu}} teachers and librarians.</p>
+<div class="card scroll"><div id="sbJobsLeg"></div><div id="sbJobs"></div></div>
+
+<h3 style="margin-top:24px">What is in an overdose</h3>
+<p class="desc">Share of overdose deaths at ages 25 to 64 whose certificate names each drug. Fentanyl fell from {{sf23}} in 2023 to {{sf25}} in 2025. Meth-type stimulants went from {{sm15}} in 2015 to {{sm25}}, and cocaine from {{sc15}} to {{sc25}}. Alcohol was also present in {{sa25}}.</p>
+<div class="card scroll"><div id="sbMixLeg"></div><div id="sbMix"></div></div>
+<p class="muted" style="font-size:12.5px;margin-top:8px">In {{su25}} of overdose deaths in 2025 no drug was named. Certificates became more specific over the years, so part of any rise since 2015 is better testing. Figures for 2025 may still change slightly.</p>
+<details><summary>Show every substance as a table</summary><div class="scroll" id="sbTable"></div></details></section>
+
 <section class="sec"><h2>Does piece-rate work go with amphetamine use?</h2>
 <div class="card answer" style="margin-top:12px"><p><b>At the county level, there is little sign of it.</b> Counties with more piece-rate factory jobs in 1980 do have somewhat more meth-type stimulant deaths today. That gap nearly disappears once counties are compared with others in the same state.</p>
 <p>This does not rule out an effect on individual workers. A study that followed the same people over time found <a href="https://repec.iza.org/dp14205.pdf">more alcohol and drug use among those on performance pay</a>. County averages can easily miss that.</p></div>
@@ -151,6 +185,9 @@
 <li><b>Jobs in 1980.</b> Census County Business Patterns, with hidden cells filled in by <a href="https://www.fpeckert.me/cbp/">Eckert, Fort, Schott and Yang</a>.</li>
 <li><b>Deaths.</b> CDC WONDER, 2018–24, for {{nco}} counties. "Meth-type stimulants" (ICD-10 T43.6) is mostly methamphetamine but includes other amphetamines. "Fentanyl-type" is T40.4. In {{supp}} counties there were fewer than 10 stimulant deaths. The exact number is hidden, so the model treats it as unknown, and the map leaves those counties gray.</li>
 <li><b>Deaths by schooling and job.</b> Public death certificate files from the <a href="https://www.cdc.gov/nchs/nvss/mortality_public_use_data.htm">National Center for Health Statistics</a>, 2006–25, with population from Census microdata. Rates are adjusted to the 2024 mix of ages and sexes. An overdose is any drug poisoning, whatever the intent. Schooling was missing for 3–6% of overdose deaths and was filled in proportionally. Counts by schooling for 2018–21 match a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10559184">published study</a> exactly. There was no usable 2020 population file, so 2019 and 2021 were averaged, and 2025 uses 2024. A relative reports the schooling, and sometimes overstates it. Jobs cover 2021–25, and about one overdose death in four had no usable job listed, or was a homemaker.</li>
+<li><b>Alcohol and drugs by schooling and job.</b> The same certificates and method. Alcohol-caused deaths follow CDC's list of fully alcohol-caused conditions, and yearly totals agree with CDC's published ones. Drugs are those named anywhere on an overdose certificate.</li>
+<li><b>Alcohol deaths by county.</b> CDC WONDER counts for 2018–24, from the public files of <a href="https://doi.org/10.1371/journal.pgph.0004623">Wong and colleagues, 2025</a>. Yearly counts of 1 to 9 are hidden, so each county's rate is estimated from all its years together, treating a hidden count as somewhere from 1 to 9. Added up, the estimates come within 1% of the national total. Counties not certain to have had 10 deaths are left gray.</li>
+<li><b>Drunk driving.</b> Many drivers in fatal crashes are never tested. NHTSA fills in missing results by statistical estimate, and this uses the average of its ten versions.</li>
 <li><b>Drug use.</b> SAMHSA's National Survey on Drug Use and Health, 2021–23, reports small-area estimates for regions of one or more counties. Every county in a region shows the same value. The case study uses {{nreg}} regions, not counties, for these outcomes.</li>
 <li><b>Models.</b> Deaths use negative binomial regression, and survey use a weighted regression on log prevalence. Intervals allow for counties in the same state being alike. In simulated data with a known effect, the death model recovered it. Dropping any one of the eight largest industries leaves the main ratio between {{loolo}} and {{loohi}}.</li>
 <li><b>Timing.</b> Exposure is from 1980 and outcomes from about 2018–24. People have moved, and most of those factories have closed. An effect during the piecework years themselves would not show up here.</li>

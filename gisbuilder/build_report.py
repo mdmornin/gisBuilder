@@ -1,7 +1,7 @@
 """Pack layers, outlines, county groups and the case study into report.html, one self-contained page.
 
     python gisbuilder/build_report.py          full build, needs every download
-    python gisbuilder/build_report.py text     keeps the county data already in report.html and refreshes the news, Reddit, old-newspaper and class results
+    python gisbuilder/build_report.py text     keeps the county data already in report.html and refreshes the news, Reddit, old-newspaper, class and substance results
 """
 import json
 import sys
@@ -92,8 +92,8 @@ def text_only():
 
 if __name__ == "__main__":
     from findings import fill
-    D = text_only() if "text" in sys.argv[1:] else pack(); D["class"] = json.loads(read("data/class.json")); body = fill(read("report/body.html"), D)
-    js = "".join(read(f"report/{n}.js") for n in ("core", "atlas", "lab", "split", "mediate", "talk", "story", "class", "game", "main")).replace("/*__DATA__*/null", json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
+    D = text_only() if "text" in sys.argv[1:] else pack(); D["class"] = json.loads(read("data/class.json")); D["substances"] = json.loads(read("data/substances.json")); body = fill(read("report/body.html"), D)
+    js = "".join(read(f"report/{n}.js") for n in ("core", "atlas", "lab", "split", "mediate", "talk", "story", "class", "substances", "game", "main")).replace("/*__DATA__*/null", json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     html = f"""<!doctype html>
 <html lang="en">
 <head>

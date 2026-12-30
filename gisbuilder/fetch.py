@@ -1,7 +1,6 @@
 """Download every source that can be fetched by script. Existing files are kept; pass --force to refresh.
 
-Two sources need a browser (see README): CDC WONDER, which asks you to accept its data use terms, and the
-SAMHSA shapefile, whose site refuses scripts.
+One source needs a browser (see README): CDC WONDER, which asks you to accept its data use terms.
 """
 import sys
 import urllib.request
@@ -55,7 +54,17 @@ SOURCES.update({  # social determinants, see sdoh.py. acs_towns/ also keeps Conn
     "geo/ct_towns.txt": "https://www2.census.gov/geo/docs/reference/codes2020/cousub/st09_ct_cousub2020.txt",
     **{f"acs_towns/{t}.dat": ACS.format(t) for t in ("b05002", "b07003", "b11001", "b12001", "b19054", "b19082", "b21001", "b22010", "b23001", "b25002", "b25004", "b25014", "b25024", "b25034", "b25044", "c17002", "c24010", "c27007")},
 })
-BY_HAND = ["wonder/stimulants.csv", "wonder/synthetic_opioids.csv", "nsduh/2023-substate-shapefile-metadata.zip", "bls_mlr1982/art3full.pdf"]
+SOURCES.update({  # alcohol and other drugs, see drugs.py
+    "nsduh/2023-substate-shapefile-metadata.zip": "https://www.samhsa.gov/data/sites/default/files/reports/rpt56951/2023-sae-sub-region-shape-file/2023-substate-shapefile-metadata.zip",
+    "alcohol/alcohol_deaths_county.txt": "https://raw.githubusercontent.com/kawahtony/alcohol/f3347cc50f632b37d2aed4c321add92022b4cf8b/data_raw/county_1999_2024.txt",
+    "alcohol/state_1999_2024_by_gender.txt": "https://raw.githubusercontent.com/kawahtony/alcohol/f3347cc50f632b37d2aed4c321add92022b4cf8b/data_raw/state_1999_2024_by_gender.txt",
+    **{f"alcohol/{n}": f"https://raw.githubusercontent.com/wpinvestigative/arcos-api/master/data/{n}" for n in ("county_annual14.csv", "pop_counties_20062014.csv")},
+    "injury/provisional_od.csv": "https://data.cdc.gov/resource/gb4e-yj24.csv?$limit=200000&$where=month=12&$select=year,month,fips,provisional_drug_overdose,percentage_of_records_pending,data_as_of",
+    "cbp/2016.zip": "https://www2.census.gov/programs-surveys/cbp/datasets/2016/cbp16co.zip",
+    **{f"fars/{y}.zip": f"https://static.nhtsa.gov/nhtsa/downloads/FARS/{y}/National/FARS{y}NationalCSV.zip" for y in range(2019, 2025)},
+    **{f"treatment/p{p}.json": f"https://findtreatment.gov/locator/exportsAsJson/v2?sType=SA&pageSize=2000&page={p}" for p in range(1, 8)},
+})
+BY_HAND = ["wonder/stimulants.csv", "wonder/synthetic_opioids.csv", "bls_mlr1982/art3full.pdf"]
 
 
 def get(item):

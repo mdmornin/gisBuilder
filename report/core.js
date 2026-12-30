@@ -27,7 +27,7 @@ function rankOf(x) { // percentile ranks with ties averaged, NaN stays NaN
   for (let i = 0; i < o.length;) { let j = i; while (j + 1 < o.length && x[o[j + 1]] === x[o[i]]) j++; for (let k = i; k <= j; k++) r[o[k]] = (i + j + 1) / 2 / o.length; i = j + 1; } return r;
 }
 D.layers.forEach(addLayer);
-const fmtv = (l, v) => isNaN(v) ? (l.source === "wonder" ? "fewer than 10 deaths" : "no data") : v.toLocaleString("en-US", { minimumFractionDigits: l.digits, maximumFractionDigits: l.digits });
+const fmtv = (l, v) => isNaN(v) ? (l.source === "wonder" || l.id === "od25" ? "fewer than 10 deaths" : l.id === "alcdeath" ? "too few deaths" : "no data") : v.toLocaleString("en-US", { minimumFractionDigits: l.digits, maximumFractionDigits: l.digits });
 const withUnit = (l, v) => fmtv(l, v) + (isNaN(v) ? "" : (l.unit.startsWith("%") ? "" : " ") + l.unit);
 const place = i => D.names[i] === D.states[D.state[i]] ? D.names[i] : `${D.names[i]}, ${D.states[D.state[i]]}`;
 const TYPE = ["--t0", "--t1", "--t2", "--t3", "--t4"];

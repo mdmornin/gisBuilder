@@ -106,7 +106,7 @@ Counties follow the 2017 boundaries. `common.fips()` converts older and newer co
 | [Reddit archive on Hugging Face](https://huggingface.co/datasets/open-index/arctic) | State subreddit titles |
 | [County Tweet Lexical Bank](https://zenodo.org/records/4895623) | County word use on Twitter, 2009–15 |
 | [Library of Congress](https://www.loc.gov/collections/chronicling-america/) | Benzedrine in old newspapers |
-| [NCHS death certificates, public files](https://www.cdc.gov/nchs/nvss/mortality_public_use_data.htm) | Overdose deaths by schooling, race and usual job, 2006–25 |
+| [NCHS death certificates, public files](https://www.cdc.gov/nchs/nvss/mortality_public_use_data.htm) | Overdose deaths by schooling, race, usual job and place of death, 2006–25 |
 | [Census ACS microdata](https://www.census.gov/programs-surveys/acs/microdata.html) | Population by schooling and job, 2006–24 |
 | [us-atlas](https://github.com/topojson/us-atlas) | County outlines |
 <!--/SOURCES-->
@@ -117,7 +117,7 @@ Counties with fewer than 10 deaths are left blank wherever CDC WONDER counts are
 
 - These are links between places. They do not show what happens to individuals.
 - Piece-rate exposure is an estimate: national pay practices by industry times local jobs. The figure for women's wear and other sewn goods (75%) is an assumption, set close to documented menswear.
-- NSDUH values belong to regions, so neighbouring counties share them.
+- NSDUH values belong to regions, so neighbouring counties share them. They combine survey answers with other local data. "Drug use disorder" there includes cannabis, so it does not track deaths; opioid use disorder does.
 - Mediator and moderator models split up a statistical link. They cannot show that one thing causes another.
 - FRED does not allow scraping, so nothing here is taken from it. Series it carries were downloaded from the agencies that publish them.
 - Reddit text is used only as state totals. Usernames and post bodies are never fetched, and no title is published.

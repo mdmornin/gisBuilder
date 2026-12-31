@@ -12,7 +12,7 @@ for k, lo, hi in (("poverty", 11.5, 13.5), ("snap", 10.5, 13), ("foreign", 13, 1
                   ("nocar", 7, 9.5), ("mobile", 4.5, 7), ("crowded", 3, 4), ("rx12", 72, 90), ("rx23", 34, 42), ("mobility", 40, 46), ("pcp", 68, 82), ("menidle", 14, 19)):
     v = avg(k); print(f"{k:13s}{v:7.1f}  expected {lo}-{hi}"); assert lo <= v <= hi, k
 for k in cat.index[cat.unit.str.startswith("%")]:
-    if k in ("incchg", "incshock", "hpicrash", "hpichg", "popchg", "gdpchg", "netmig"):
+    if k in ("incchg", "incshock", "hpicrash", "hpichg", "popchg", "gdpchg", "netmig", "odchg"):
         continue
     assert d[k].min() >= 0 and d[k].max() <= 100, k
 ct = d[d.st == "09"]; assert ct[["poverty", "capinc", "alone", "medicaid"]].notna().all().all() and 18 < ct.foreign["09001"] < 26, "Connecticut counties not rebuilt"

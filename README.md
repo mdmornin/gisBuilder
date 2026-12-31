@@ -11,7 +11,8 @@ The class study asks who dies of an overdose. In 2023, people ages 25 to 64 with
 ## What the report does
 
 - **Class and overdose deaths:** 20 years of US death certificates by schooling, race and job, next to county income, drug use and upward mobility.
-- **Atlas:** any measure, or two at once, on a zoomable county map that also rearranges into population bubbles or a UMAP similarity map. It has a guided tour and plays overdose deaths, unemployment, real income and home values year by year.
+- **Alcohol and other drugs:** who dies of alcohol and of each drug, by schooling and job, and where people drink against where they die of it.
+- **Atlas:** any measure, or two at once, on a zoomable county map that also rearranges into population bubbles or a UMAP similarity map. It has a guided tour and plays overdose deaths, unemployment, real income, home values and every presidential vote since 1868.
 - **Correlation lab:** any two measures, with optional controls, within-state comparison and intervals from resampling states.
 - **Split the country:** overdose deaths since 1999 for the lowest and highest fifth of counties on any measure.
 - **How, and where, a link works:** build mediator models (piecework → income → meth use), moderator models (does the link depend on the kind of place?) and both at once, each explained in plain language.
@@ -28,6 +29,7 @@ python -m venv .venv
 .venv/Scripts/pip install -r requirements.txt      # .venv/bin/pip on Mac or Linux
 .venv/Scripts/python gisbuilder/fetch.py            # downloads, and lists what is missing
 .venv/Scripts/python gisbuilder/build_layers.py     # data/layers.csv
+.venv/Scripts/python gisbuilder/politics.py         # county votes since 1868, only needed after a new download
 .venv/Scripts/python gisbuilder/county_types.py fit 5
 .venv/Scripts/python gisbuilder/casestudy.py 1000   # 1,000 shuffles, takes several minutes
 .venv/Scripts/python gisbuilder/build_report.py     # report.html
@@ -45,6 +47,9 @@ The mediator, moderator and text steps are separate:
 .venv/Scripts/python gisbuilder/text_scores.py
 .venv/Scripts/python gisbuilder/mortality.py        # death certificates and Census microdata: 13 GB, needs unzip, about 10 minutes
 .venv/Scripts/python gisbuilder/class_deaths.py     # data/class.json
+.venv/Scripts/python gisbuilder/substances.py scan  # the same death files again, by alcohol type and drug, about a minute
+.venv/Scripts/python gisbuilder/substances.py       # data/substances.json
+.venv/Scripts/python tests/test_substances.py       # checks alcohol, crash and drug counts against published totals
 .venv/Scripts/python tests/test_class.py            # checks the death counts against a published study
 .venv/Scripts/python tests/test_mediation.py
 .venv/Scripts/python tests/test_moderation.py
@@ -61,15 +66,15 @@ To refresh only the news, Reddit and old-newspaper results, run `text_scores.py`
 |---|---|
 | `data/raw/wonder/stimulants.csv` | [CDC WONDER](https://wonder.cdc.gov/mcd-icd10-expanded.html), after accepting its data use terms. Group by County, 2018–2024. Underlying cause: drug poisonings (X40–X44, X60–X64, X85, Y10–Y14). Multiple cause: T43.6. Show zero and suppressed values, and export as CSV. |
 | `data/raw/wonder/synthetic_opioids.csv` | The same query with multiple cause T40.4. |
-| `data/raw/nsduh/2023-substate-shapefile-metadata.zip` | [SAMHSA](https://www.samhsa.gov/data/), 2021–2023 NSDUH substate region shapefile. |
+| `data/raw/politics/ces.csv` | [Cooperative Election Study, 2006–2024, at SDA Berkeley](https://sda.berkeley.edu/sdaweb/analysis/?dataset=ces-cumulative-2024-v10). Choose Download Custom Subset, CSV file, all cases, and the variables `year county_fips pid3 pid3_leaner ideo5 weight weight_cumulative`. |
 
 ## Add a layer
 
 **Quick way:** put a CSV with a `fips` column (five-digit county codes) and number columns in `data/user/`, then rerun `build_layers.py` and `build_report.py`. The columns appear under "My layers".
 
-**Permanent way:** add a row to `catalog.csv`. `source` names an adapter in `gisbuilder/sources.py`, `field` is the column it should return, `scale` multiplies the value, and `kind` says whether it is survey, model, records or derived. A new source needs one new function there that returns values indexed by county code. The social determinants that need more than a column lookup are in `gisbuilder/sdoh.py`.
+**Permanent way:** add a row to `catalog.csv`. `source` names an adapter in `gisbuilder/sources.py`, `field` is the column it should return, `scale` multiplies the value, and `kind` says whether it is survey, model, records or derived. A new source needs one new function there that returns values indexed by county code. The social determinants that need more than a column lookup are in `gisbuilder/sdoh.py`, the alcohol and drug layers in `gisbuilder/drugs.py`, and votes and party leaning in `gisbuilder/politics.py`.
 
-Without the files saved by hand, run `build_layers.py --new`. It adds only the layers `data/layers.csv` lacks and leaves the rest alone. `tests/test_sdoh.py` checks the social measures against national totals.
+Without the files saved by hand, run `build_layers.py --new`. It adds only the layers `data/layers.csv` lacks and leaves the rest alone. `tests/test_sdoh.py` checks the social measures against national totals, and `tests/test_politics.py` checks the votes against national and state results.
 
 Counties follow the 2017 boundaries. `common.fips()` converts older and newer codes.
 
@@ -84,7 +89,7 @@ Counties follow the 2017 boundaries. `common.fips()` converts older and newer co
 | [CDC WONDER](https://wonder.cdc.gov/) | Stimulant and synthetic opioid deaths, 2018–24 |
 | [CDC county injury and overdose data](https://data.cdc.gov/d/psx4-wq38) | All overdoses, suicide, homicide, 2019–24 |
 | [NCHS drug poisoning by county](https://data.cdc.gov/d/p56q-jrxg) | Overdose timeline, 1999–2016 |
-| [SAMHSA NSDUH 2021–23](https://www.samhsa.gov/data/) | Drug use and serious mental illness, for 391 regions |
+| [SAMHSA NSDUH 2021–23](https://www.samhsa.gov/data/) | Alcohol, drug and tobacco use, and serious mental illness, for 391 regions |
 | [Eckert, Fort, Schott and Yang](https://www.fpeckert.me/cbp/) | County jobs by industry, 1980 and 2016 |
 | [Carlson, Monthly Labor Review, May 1982](https://www.bls.gov/opub/mlr/1982/05/art3full.pdf) | Share of workers on incentive pay, by industry |
 | [Census SAIPE](https://www.census.gov/programs-surveys/saipe.html) and [population estimates](https://www.census.gov/programs-surveys/popest.html) | Household income and poverty 2005–23, population change, migration |
@@ -108,6 +113,16 @@ Counties follow the 2017 boundaries. `common.fips()` converts older and newer co
 | [Library of Congress](https://www.loc.gov/collections/chronicling-america/) | Benzedrine in old newspapers |
 | [NCHS death certificates, public files](https://www.cdc.gov/nchs/nvss/mortality_public_use_data.htm) | Overdose deaths by schooling, race, usual job and place of death, 2006–25 |
 | [Census ACS microdata](https://www.census.gov/programs-surveys/acs/microdata.html) | Population by schooling and job, 2006–24 |
+| [Wong and colleagues, 2025](https://doi.org/10.1371/journal.pgph.0004623), from CDC WONDER | Deaths caused by alcohol, by county and year, 1999–2024 |
+| [CDC provisional county overdose deaths](https://data.cdc.gov/d/gb4e-yj24) | Overdose deaths in 2023 and 2025 |
+| [NHTSA FARS](https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars) | Drunk-driving deaths, 2019–24 |
+| [DEA pill shipments, via the Washington Post](https://github.com/wpinvestigative/arcos-api) | Oxycodone and hydrocodone pills shipped, 2006–14 |
+| [Census County Business Patterns](https://www.census.gov/programs-surveys/cbp.html) | Bars, 2016 |
+| [SAMHSA findtreatment.gov](https://findtreatment.gov/) | Drug and alcohol treatment centers, December 2026 |
+| [Algara and Amlani, county returns 1868–2020](https://doi.org/10.7910/DVN/DGUMFI) and [county results for 2024](https://github.com/tonmcg/US_County_Level_Election_Results_08-24). The first comes from [a public copy](https://docs.google.com/spreadsheets/d/1n4JwFRICjd5jyWod3tNkXLYnlIzRAMiZ) | Presidential vote |
+| [The County Project](https://docs.google.com/spreadsheets/d/12s_sAO-TPfnob1kTzluOEVB3Rfs7kbchCKnoBeHgC94) | Second source for old votes, used to check and repair |
+| Wikipedia, results by state for each election, and 2024 by county for [Connecticut](https://en.wikipedia.org/wiki/2024_United_States_presidential_election_in_Connecticut) and [Alaska](https://en.wikipedia.org/wiki/2024_United_States_presidential_election_in_Alaska) | Checks on county votes; two states missing from the 2024 file |
+| [Cooperative Election Study](https://doi.org/10.7910/DVN/II2DB6) | Party leaning and ideology, 2006–24 |
 | [us-atlas](https://github.com/topojson/us-atlas) | County outlines |
 <!--/SOURCES-->
 
@@ -121,7 +136,10 @@ Counties with fewer than 10 deaths are left blank wherever CDC WONDER counts are
 - Mediator and moderator models split up a statistical link. They cannot show that one thing causes another.
 - FRED does not allow scraping, so nothing here is taken from it. Series it carries were downloaded from the agencies that publish them.
 - Reddit text is used only as state totals. Usernames and post bodies are never fetched, and no title is published.
+- Votes are counted for counties as they were at the time, and drawn on today's map. State totals were compared with published results: 27 state results were repaired and 12 left out (`data/reference/president_repairs.csv`). In Alabama in 1948 the Democratic line was for Strom Thurmond, and in 1964 for unpledged electors.
+- Party leaning comes from interviews, not a count, and is shown only for counties with 100 or more. Those are mostly larger counties.
 - The social measures overlap heavily: poverty, food stamps and Medicaid largely describe the same places. Housing insecurity, utility shut-offs and lack of transport are modelled from the same survey and are nearly interchangeable (rank correlation above 0.9). Do not count them as separate evidence.
 - Counties with a large prison look unusual on jobs, marriage and living alone, because the census counts prisoners where they are held.
+- County alcohol death rates are estimates. CDC hides yearly counts of 1 to 9, so `drugs.py` models them and shows only counties certain to have had 10 deaths in all. Do not publish its estimates for the others.
 - The class study describes people who died. It cannot show that schooling or a job prevents an overdose, since addiction can also cut both short.
 - Many health measures are modelled from local demographics, so some links are partly built in.

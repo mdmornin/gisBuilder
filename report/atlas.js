@@ -35,16 +35,18 @@ const Atlas = (() => {
   }
 
   // ---------- colour ----------
-  function breaks(l) { const b = []; for (let i = 1; i < 7; i++) { const v = l.q(i / 7); if (v > (b.length ? b[b.length - 1] : l.min)) b.push(v); } return b; }
+  function breaks(l) { if (l.div) return [-3, -2, -1, 0, 1, 2, 3].map(i => i * l.div); const b = []; for (let i = 1; i < 7; i++) { const v = l.q(i / 7); if (v > (b.length ? b[b.length - 1] : l.min)) b.push(v); } return b; }
+  const shade = (l, b, i) => l.div ? divergeRGB(Math.sign(i - 3.5) * (.22 + .26 * (Math.abs(i - 3.5) - .5))) : ramp(b.length ? i / b.length : .5);
   const cls = (b, v) => { let i = 0; while (i < b.length && v >= b[i]) i++; return i; };
   function bi(a, b) { const c = ["--bi0", "--biA", "--biB", "--biAB"].map(k => rgb(css(k))); return lerp(lerp(c[0], c[1], a / 2), lerp(c[2], c[3], a / 2), b / 2); }
   const third = (l, v) => v < l.q(1 / 3) ? 0 : v < l.q(2 / 3) ? 1 : 2, SE = () => D.series[$("selYear").value], OD = y => SE().v[clamp(y, 0, SE().v.length - 1)], odt = v => { const k = SE().ticks; let i = 0; while (i < k.length - 1 && v >= k[i + 1]) i++; const hi = k[i + 1] ?? k[i] * 1.0001; return clamp((i + clamp((v - k[i]) / (hi - k[i]), 0, 1) * (i < k.length - 1)) / (k.length - 1), 0, 1); };
+  const yearRamp = t => SE().div ? divergeRGB(2 * t - 1) : ramp(t), tick = v => SE().div ? (v ? lead(v) + Math.abs(v) : "even") : v;
   function colors(out) {
     const none = rgb(css("--none")), put = (i, c) => { out[3 * i] = c[0]; out[3 * i + 1] = c[1]; out[3 * i + 2] = c[2]; };
     if (colorBy === "types") { const c = TYPE.map(t => rgb(css(t))); for (let i = 0; i < N; i++) put(i, D.types.label[i] === null ? none : c[D.types.label[i]]); }
-    else if (play) { const y = Math.floor(play.y), f = play.y - y, a = OD(y), b = OD(y + 1), lut = [...Array(65)].map((_, i) => ramp(i / 64)); for (let i = 0; i < N; i++) put(i, a[i] === null || b[i] === null ? none : lut[Math.round(odt((a[i] + (b[i] - a[i]) * f) / SE().m) * 64)]); }
+    else if (play) { const y = Math.floor(play.y), f = play.y - y, a = OD(y), b = OD(y + 1), lut = [...Array(65)].map((_, i) => yearRamp(i / 64)); for (let i = 0; i < N; i++) put(i, a[i] === null || b[i] === null ? none : lut[Math.round(odt((a[i] + (b[i] - a[i]) * f) / SE().m) * 64)]); }
     else if (B) { const a = LAYER[A], b = LAYER[B], pal = [0, 1, 2].map(q => [0, 1, 2].map(p => bi(p, q))); for (let i = 0; i < N; i++) put(i, isNaN(a.x[i]) || isNaN(b.x[i]) ? none : pal[third(b, b.x[i])][third(a, a.x[i])]); }
-    else { const l = LAYER[A], b = breaks(l), pal = [...Array(b.length + 1)].map((_, i) => ramp(b.length ? i / b.length : .5)); for (let i = 0; i < N; i++) put(i, isNaN(l.x[i]) ? none : pal[cls(b, l.x[i])]); }
+    else { const l = LAYER[A], b = breaks(l), pal = [...Array(b.length + 1)].map((_, i) => shade(l, b, i)); for (let i = 0; i < N; i++) put(i, isNaN(l.x[i]) ? none : pal[cls(b, l.x[i])]); }
   }
   function paint(jump) { from.set(cur); colors(to); fade = jump || still ? 1 : 0; if (fade) cur.set(to); legend(); kick(); }
 
@@ -93,23 +95,23 @@ const Atlas = (() => {
   function legend() {
     const L = $("mapLegend"), a = LAYER[A], b = LAYER[B];
     if (colorBy === "types") L.innerHTML = D.types.names.map((t, i) => `<span><i class="sw" style="background:var(${TYPE[i]})"></i>${esc(t.name)}</span>`).join("");
-    else if (play) { const q = SE(); L.innerHTML = `<b>${esc(q.name)}</b><span class="ramp">${q.ticks.map((v, i) => `<span><i style="background:${str(ramp(odt(v)))}"></i>${v}${i === q.ticks.length - 1 ? "+" : ""}</span>`).join("")}</span><span>${esc(q.note)}</span>${missingAny()}`; }
+    else if (play) { const q = SE(); L.innerHTML = `<b>${esc(q.name)}</b><span class="ramp">${q.ticks.map((v, i) => `<span><i style="background:${str(yearRamp(odt(v)))}"></i>${tick(v)}${!q.div && i === q.ticks.length - 1 ? "+" : ""}</span>`).join("")}</span><span>${esc(q.note)}</span>${missingAny()}`; }
     else if (B) L.innerHTML = `<span class="bisq" aria-hidden="true">${[2, 1, 0].map(q => [0, 1, 2].map(p => `<i style="background:${str(bi(p, q))}"></i>`).join("")).join("")}</span><span><b>→ ${esc(a.label)}</b><br><b>↑ ${esc(b.label)}</b><br>Each split into lowest, middle and highest third of counties</span><span><i class="sw" style="background:var(--biAB)"></i>High on both</span>${missing(a, b)}`;
-    else { const k = breaks(a); L.innerHTML = `<b>${esc(a.label)}</b><span class="ramp">${[a.min, ...k].map((v, i) => `<span><i style="background:${str(ramp(k.length ? i / k.length : .5))}"></i>${fmtv(a, v)}</span>`).join("")}</span><span>${esc(a.unit)}, ${esc(a.years)}. Each step starts at the value shown.</span>${missing(a)}`; }
+    else { const k = breaks(a); L.innerHTML = `<b>${esc(a.label)}</b><span class="ramp">${[a.min, ...k].map((v, i) => `<span><i style="background:${str(shade(a, k, i))}"></i>${a.div ? (v ? lead(v) + Math.abs(v).toFixed(0) : "even") : fmtv(a, v)}</span>`).join("")}</span><span>${esc(a.unit)}, ${esc(a.years)}. Each step starts at the value shown.</span>${missing(a)}`; }
     $("layerNote").textContent = play || colorBy === "types" ? "" : [a, b].filter(Boolean).map(l => `${l.label}: ${l.note || "County Health Rankings 2025."}${l.kind === "region" ? " Survey estimate for a region of several counties, so neighbours often share a value." : l.kind === "model" ? " Modelled, not counted." : ""}`).join(" ");
   }
   function year() { $("yearBig").hidden = !play; if (play) { $("yearBig").textContent = SE().years[Math.round(play.y)]; $("yearRange").value = play.y; } }
   function buttons() { document.querySelectorAll("[data-arr]").forEach(b => b.setAttribute("aria-pressed", b.dataset.arr === mode)); $("btnTypes").setAttribute("aria-pressed", colorBy === "types"); $("btnPlay").textContent = play && play.on ? "❚❚ Pause" : "▶ Play the years"; $("yearRange").hidden = !play; if (play) $("yearRange").max = SE().years.length - 1; year(); }
   function set(a, b, keep) { if (a !== undefined) A = a; if (b !== undefined) B = b; if (!keep) { colorBy = "layer"; play = null; } $("selA").value = A; $("selB").value = B; paint(); buttons(); if (sel >= 0) profile(sel); save(); }
   function save() { try { history.replaceState(null, "", "#a=" + A + (B ? "&b=" + B : "")); } catch { } }
-  const PROFILE = ["piece80", "fact80", "fact16", "meth", "stimdeath", "oddeath", "alcdeath", "childpov", "income", "ba", "uninsured", "disability", "depress", "diabetes", "lifeexp"];
+  const PROFILE = ["piece80", "fact80", "fact16", "meth", "stimdeath", "oddeath", "alcdeath", "pres24", "childpov", "income", "ba", "uninsured", "disability", "depress", "diabetes", "lifeexp"];
   function profile(i) { sel = i; const t = D.types.label[i], ids = [...new Set([A, B, ...PROFILE])].filter(k => LAYER[k]);
     $("profile").innerHTML = `<h3 style="font-size:17px">${esc(place(i))}</h3><p class="muted">${D.pop[i] ? num(D.pop[i]) + " people" : ""}${t === null ? "" : ` · <i class="sw" style="background:var(${TYPE[t]})"></i>${esc(D.types.names[t].name)}`}</p><div class="pct">${ids.map(k => { const l = LAYER[k], r = l.rank[i]; return `<span>${esc(l.label)}</span><span class="track" title="${isNaN(r) ? "" : "Higher than " + Math.round(r * 100) + "% of counties"}">${isNaN(r) ? "" : `<i style="left:calc(${(r * 100).toFixed(1)}% - 2px)"></i>`}</span><span>${isNaN(r) ? fmtv(l, NaN) : withUnit(l, l.x[i]).replace(/ of .*| a year|per 100,000|per 1,000/g, "")}</span>`; }).join("")}</div><p class="muted" style="font-size:12px;margin:10px 0 0">The marker shows where this county falls among all counties, from lowest (left) to highest (right).</p>`; kick(); }
   function hit(e) { const r = cv.getBoundingClientRect(), x = ux(e.clientX - r.left), y = uy(e.clientY - r.top);
     if (here.solid >= 1) { g.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < N; i++) { const b = box[i]; if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && g.isPointInPath(shapes[i], x, y)) return i; } return -1; }
     let best = -1, bd = 14 / (cam.k * S); for (let i = 0; i < N; i++) { const d = Math.hypot(here.px[i] - x, here.py[i] - y) - here.r[i]; if (d < bd && here.r[i]) { bd = d; best = i; } } return best; }
   function tipFor(i) { const row = l => `<br><span class="k">${esc(l.label)}</span> <b>${withUnit(l, l.x[i])}</b>`, t = D.types.label[i];
-    return `<b>${esc(place(i))}</b>` + (colorBy === "types" ? `<br>${t === null ? "not grouped" : esc(D.types.names[t].name)}` : play ? `<br><span class="k">${esc(SE().name)}, ${SE().years[Math.round(play.y)]}</span> <b>${(v => v == null ? "no data" : (SE() === D.series.od && SE().years[Math.round(play.y)] < 2017 ? (v / SE().m >= 30 ? "over 30" : "about " + num(v / SE().m)) : num(v / SE().m)))(OD(Math.round(play.y))[i])}</b>` : row(LAYER[A]) + (B ? row(LAYER[B]) : "")); }
+    return `<b>${esc(place(i))}</b>` + (colorBy === "types" ? `<br>${t === null ? "not grouped" : esc(D.types.names[t].name)}` : play ? `<br><span class="k">${esc(SE().name)}, ${SE().years[Math.round(play.y)]}</span> <b>${(v => v == null ? "no data" : SE().div ? tick(v) + (v ? " points" : "") : (SE() === D.series.od && SE().years[Math.round(play.y)] < 2017 ? (v / SE().m >= 30 ? "over 30" : "about " + num(v / SE().m)) : num(v / SE().m)))(OD(Math.round(play.y))[i])}</b>` : row(LAYER[A]) + (B ? row(LAYER[B]) : "")); }
 
   let drag = null, moved = false;
   cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; moved = false; });
@@ -147,6 +149,6 @@ const Atlas = (() => {
   const h = Object.fromEntries(new URLSearchParams(location.hash.slice(1))); if (LAYER[h.a]) A = h.a; if (LAYER[h.b]) B = h.b;
   function menus() { options($("selA"), A); options($("selB"), B, "None"); }
   // small static map used by the guessing game
-  function mini(canvas, id) { const c = canvas.getContext("2d"), w = canvas.clientWidth, z = w / W0, q = Math.min(devicePixelRatio || 1, 2), l = LAYER[id], b = breaks(l); canvas.width = w * q; canvas.height = w * H0 / W0 * q; canvas.style.height = w * H0 / W0 + "px"; c.setTransform(z * q, 0, 0, z * q, 0, 0); const pal = [...Array(b.length + 1)].map((_, i) => str(ramp(b.length ? i / b.length : .5))); c.lineWidth = .6 / z; for (let i = 0; i < N; i++) { c.fillStyle = c.strokeStyle = isNaN(l.x[i]) ? css("--none") : pal[cls(b, l.x[i])]; c.fill(shapes[i]); c.stroke(shapes[i]); } c.strokeStyle = css("--surface"); c.lineWidth = 1 / z; c.stroke(borders); }
+  function mini(canvas, id) { const c = canvas.getContext("2d"), w = canvas.clientWidth, z = w / W0, q = Math.min(devicePixelRatio || 1, 2), l = LAYER[id], b = breaks(l); canvas.width = w * q; canvas.height = w * H0 / W0 * q; canvas.style.height = w * H0 / W0 + "px"; c.setTransform(z * q, 0, 0, z * q, 0, 0); const pal = [...Array(b.length + 1)].map((_, i) => str(shade(l, b, i))); c.lineWidth = .6 / z; for (let i = 0; i < N; i++) { c.fillStyle = c.strokeStyle = isNaN(l.x[i]) ? css("--none") : pal[cls(b, l.x[i])]; c.fill(shapes[i]); c.stroke(shapes[i]); } c.strokeStyle = css("--surface"); c.lineWidth = 1 / z; c.stroke(borders); }
   return { boot() { menus(); resize(); paint(true); buttons(); new ResizeObserver(() => { if (cv.clientWidth !== W) resize(); }).observe(cv); profile(D.fips.indexOf("21135")); }, theme() { paint(true); }, menus, set, mini, go(a, b) { stop(); if (mode !== "map") arrange("map"); set(a, b ?? ""); $("atlas").scrollIntoView({ behavior: still ? "auto" : "smooth" }); }, state: () => ({ mode, A, B, colorBy, solid: here.solid, cam, morph: !!morph, play: play && play.y }) };
 })();

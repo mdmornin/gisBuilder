@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 from build_layers import load_catalog
 from common import RAW, ROOT
+from politics import margins
 from sources import incentive, industry_shares, home_values, jobs, nsduh_crosswalk, od_history, saipe, unemployment
 
 read = lambda p: (ROOT / p).read_text(encoding="utf-8")
@@ -72,7 +73,8 @@ def pack():
     series = {"od": ints(od, 10, "Drug overdose deaths per 100,000, all drugs", "1999–2016 smoothed by CDC; 2019–2024 from a newer file; none for 2017–18", [0, 2, 5, 10, 15, 20, 30]),
               "un": ints(un, 10, "Unemployment rate, %", "Bureau of Labor Statistics", [2, 4, 6, 8, 10, 12, 15]),
               "inc": ints(inc / 1000, 1, "Median household income, $1000s of 2023 dollars", "Census SAIPE, after inflation", [30, 40, 50, 60, 70, 85, 110]),
-              "hv": ints(zv / 1000, 1, "Typical home value, $1000s of 2023 dollars", "Zillow, after inflation", [50, 100, 150, 200, 300, 450, 800])}
+              "hv": ints(zv / 1000, 1, "Typical home value, $1000s of 2023 dollars", "Zillow, after inflation", [50, 100, 150, 200, 300, 450, 800]),
+              "vote": ints(margins(), 1, "Lead in the presidential vote, points", "Share of all votes. Blue: the Democrat led. Red: the Republican led. Counties as they were at the time", [-60, -40, -20, 0, 20, 40, 60]) | {"div": True}}
     ty, names = json.loads(read("data/types.json")), json.loads(read("data/reference/type_labels.json")); at = {f: i for i, f in enumerate(ty["fips"])}
     t = incentive(); j = jobs(1980)[""]; nat = (industry_shares(1980).mul(j, axis=0).sum() / 100)
     pay = [{"name": r.industry, "pct": int(r.incentive_pct), "jobs": int(nat[r.industry]), "assumed": r.basis == "assumed"} for r in t.itertuples()]

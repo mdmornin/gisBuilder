@@ -12,7 +12,8 @@ function show(x0, y0, html) { tip.innerHTML = html; tip.style.opacity = 1; const
 function hover(n, html) { n.addEventListener("mousemove", e => show(e.clientX, e.clientY, html)); n.addEventListener("mouseleave", hide); }
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), lerp = (A, B, t) => A.map((v, i) => v + (B[i] - v) * t), str = c => `rgb(${c.map(Math.round).join(",")})`;
 const ramp = t => t < .5 ? lerp(rgb(css("--seq-lo")), rgb(css("--seq-mid")), t * 2) : lerp(rgb(css("--seq-mid")), rgb(css("--seq-hi")), t * 2 - 1);
-const diverge = v => { const t = clamp(v, -1, 1); return str(lerp(rgb(css("--mid")), rgb(css(t >= 0 ? "--pos" : "--neg")), Math.abs(t))); };
+const divergeRGB = v => { const t = clamp(v, -1, 1); return lerp(rgb(css("--mid")), rgb(css(t >= 0 ? "--pos" : "--neg")), Math.abs(t)); }, diverge = v => str(divergeRGB(v));
+const lead = v => v > 0 ? "R+" : v < 0 ? "D+" : ""; // a margin between the parties: which one it favors
 
 // ---------- layers ----------
 const LAYER = {};
@@ -20,6 +21,7 @@ function addLayer(l) {
   const m = 10 ** l.digits; l.x = Float64Array.from(l.v, v => v === null ? NaN : v / m); l.n = l.x.reduce((s, v) => s + !isNaN(v), 0);
   const s = Array.from(l.x).filter(v => !isNaN(v)).sort((a, b) => a - b); l.sorted = s; l.min = s[0]; l.max = s[s.length - 1];
   l.q = p => s[clamp(Math.floor(p * s.length), 0, s.length - 1)];
+  l.div = /^pres(\d|ch)/.test(l.id) && (l.id.startsWith("presch") ? 10 : 15); // party margins: colors split at zero, in steps this wide
   l.rank = rankOf(l.x); delete l.v; LAYER[l.id] = l;
 }
 function rankOf(x) { // percentile ranks with ties averaged, NaN stays NaN
@@ -27,7 +29,7 @@ function rankOf(x) { // percentile ranks with ties averaged, NaN stays NaN
   for (let i = 0; i < o.length;) { let j = i; while (j + 1 < o.length && x[o[j + 1]] === x[o[i]]) j++; for (let k = i; k <= j; k++) r[o[k]] = (i + j + 1) / 2 / o.length; i = j + 1; } return r;
 }
 D.layers.forEach(addLayer);
-const fmtv = (l, v) => isNaN(v) ? (l.source === "wonder" || l.id === "od25" ? "fewer than 10 deaths" : l.id === "alcdeath" ? "too few deaths" : "no data") : v.toLocaleString("en-US", { minimumFractionDigits: l.digits, maximumFractionDigits: l.digits });
+const fmtv = (l, v) => l.div && !isNaN(v) ? lead(v) + Math.abs(v).toFixed(l.digits) : isNaN(v) ? (l.source === "wonder" || l.id === "od25" ? "fewer than 10 deaths" : l.id === "alcdeath" ? "too few deaths" : "no data") : v.toLocaleString("en-US", { minimumFractionDigits: l.digits, maximumFractionDigits: l.digits });
 const withUnit = (l, v) => fmtv(l, v) + (isNaN(v) ? "" : (l.unit.startsWith("%") ? "" : " ") + l.unit);
 const place = i => D.names[i] === D.states[D.state[i]] ? D.names[i] : `${D.names[i]}, ${D.states[D.state[i]]}`;
 const TYPE = ["--t0", "--t1", "--t2", "--t3", "--t4"];

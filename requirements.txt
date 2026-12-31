@@ -4,6 +4,7 @@ numpy==2.4.6
 openpyxl==3.1.5
 pandas==3.1.2
 pillow==13.0.0
+python-calamine==0.12.0
 pyshp==3.2.0
 scikit-learn==1.9.1
 scipy==1.17.1

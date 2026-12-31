@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 from common import INTERIM, RAW, REF, counties, decode, fips
 from drugs import drugs
+from politics import politics
 from sdoh import acs_social, sdoh
 import json
 
@@ -282,4 +283,4 @@ def tweets(fields):
     return pd.DataFrame({"mood": d["sum"] / d.scored, **{k: 1e6 * d[k] / d.total for k in ("meth", "adderall", "opioid", "weed", "work", "bored")}})[fields]
 
 
-ADAPTERS = {"drugs": drugs, "sdoh": sdoh, "acs_social": acs_social, "tweets": tweets, "trends": trends, "chr": chr_, "places": places, "acs": acs, "injury": injury, "wonder": wonder, "nsduh": nsduh, "work": work}
+ADAPTERS = {"drugs": drugs, "politics": politics, "sdoh": sdoh, "acs_social": acs_social, "tweets": tweets, "trends": trends, "chr": chr_, "places": places, "acs": acs, "injury": injury, "wonder": wonder, "nsduh": nsduh, "work": work}

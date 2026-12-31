@@ -64,7 +64,12 @@ SOURCES.update({  # alcohol and other drugs, see drugs.py
     **{f"fars/{y}.zip": f"https://static.nhtsa.gov/nhtsa/downloads/FARS/{y}/National/FARS{y}NationalCSV.zip" for y in range(2019, 2025)},
     **{f"treatment/p{p}.json": f"https://findtreatment.gov/locator/exportsAsJson/v2?sType=SA&pageSize=2000&page={p}" for p in range(1, 8)},
 })
-BY_HAND = ["wonder/stimulants.csv", "wonder/synthetic_opioids.csv", "bls_mlr1982/art3full.pdf"]
+SOURCES.update({  # presidential results by county, see politics.py. Public spreadsheets, because Harvard Dataverse refuses scripts
+    "politics/president_1868_2024.xlsx": "https://docs.google.com/spreadsheets/d/1n4JwFRICjd5jyWod3tNkXLYnlIzRAMiZ/export?format=xlsx",
+    "politics/president_2024.csv": "https://raw.githubusercontent.com/tonmcg/US_County_Level_Election_Results_08-24/master/2024_US_County_Level_Presidential_Results.csv",
+    "politics/county_project.xlsx": "https://docs.google.com/spreadsheets/d/12s_sAO-TPfnob1kTzluOEVB3Rfs7kbchCKnoBeHgC94/export?format=xlsx",
+})
+BY_HAND = ["politics/ces.csv", "wonder/stimulants.csv", "wonder/synthetic_opioids.csv", "bls_mlr1982/art3full.pdf"]
 
 
 def get(item):

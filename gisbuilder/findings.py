@@ -30,7 +30,7 @@ def fill(body, D):
         g_lo, g_hi = SP.split(LL, OD, key); two |= {f"{pre}{g}{str(y)[2:]}": f"{v[y]:.1f}" for g, v in (("l", g_lo), ("h", g_hi)) for y in (1999, 2024)}
     ci = lambda v, c: f"{v:+.2f} (95% interval {c[0]:+.2f} to {c[1]:+.2f})".replace("-", "\u2212")
     V = {
-        "n": f"{len(D['fips']):,}", "layers": len(D["layers"]), "raw": f"{K['stim'][0]['rr']:.2f}", "place": rr(K["stim"][2]), "main": rr(K["stim"][3]), "now": rr(K["stim"][4]), "fent": rr(K["fent"][3]),
+        "n": f"{len(D['fips']):,}", "layers": len(D["layers"]), "lessons": len(re.findall(r"^    \{ id: ", (ROOT / "report/learn.js").read_text(encoding="utf-8"), re.M)), "raw": f"{K['stim'][0]['rr']:.2f}", "place": rr(K["stim"][2]), "main": rr(K["stim"][3]), "now": rr(K["stim"][4]), "fent": rr(K["fent"][3]),
         "meth0": rr(K["meth"][2]), "meth": rr(K["meth"][3]), "methnow": rr(K["meth"][4]), "nreg": K["meth"][0]["n"], "nco": f"{K['counts']['counties']:,}", "supp": f"{K['counts']['suppressed']:,}",
         "beat": f"{(z >= K['shuffle']['t']).mean() * 100:.0f}%", "nshuf": f"{len(z):,}", "pshuf": f"{K['shuffle']['p']:.2f}",
         "steelf": rr(var("Steel and foundries", "fent")), "steels": rr(var("Steel and foundries", "stim")), "truck": rr(var("Trucking, 2016", "stim")), "meat": rr(var("Meat and poultry plants, 2016", "stim")), "doc": rr(var("Documented industries only", "stim")),

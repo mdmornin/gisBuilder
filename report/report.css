@@ -130,3 +130,18 @@ td.wrap { white-space: normal; text-align: left; min-width: 220px; } td.l, th.l 
 [hidden] { display: none !important; }
 #medChecks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 .cloud { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; line-height: 1.35; margin: 6px 0 12px; } #talkCard th { color: var(--ink2); font-weight: 500; text-align: right; padding: 3px 4px; } #talkCard td { padding: 3px 4px; border-top: 1px solid var(--grid); }
+/* statistics lessons */
+.lnlink { font: inherit; background: none; border: 0; padding: 2px 0; color: var(--s1); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; } .lnlink:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.lnrow { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; font-size: 13px; color: var(--muted); margin: 10px 0 12px; }
+#lnCard { container-type: inline-size; } .lnbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; margin-bottom: 14px; }
+.lngrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; } #lnNav { display: none; }
+#lnNav button { display: block; width: 100%; text-align: left; font: inherit; font-size: 13px; line-height: 1.35; padding: 5px 8px; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; } #lnNav button:hover, #lnNav button[aria-current="true"] { background: var(--mid); color: var(--ink); } #lnNav button.done::after { content: " ✓"; color: var(--s6); } .lng { font-size: 12px; font-weight: 600; color: var(--muted); padding: 12px 8px 4px; } .lng:first-child { padding-top: 0; }
+@container (min-width: 760px) { .lngrid { grid-template-columns: 230px minmax(0, 1fr); } #lnNav { display: block; } .lnbar label { display: none; } }
+#lnTitle { font-size: 20px; outline: none; } #lnIdea { font-size: 16px; color: var(--ink-2); max-width: 680px; } #lnCard h4 { font-size: 14px; margin: 18px 0 4px; } #lnBody, #lnTry, #lnQuiz { font-size: 14.5px; max-width: 680px; } #lnTry { margin: 0; padding-left: 20px; } #lnBody details { font-size: 14px; } #lnBody details p { margin-top: 8px; }
+.lnbox { border: 1px solid var(--grid); border-radius: 10px; padding: 12px; } #lnTag { display: inline-block; margin-bottom: 10px; } #lnKey { margin: 8px 0 0; } #lnSay { min-height: 66px; margin-bottom: 0; }
+.bar .lnrange { display: grid; flex: 1 1 210px; gap: 2px; } .lnrange span { min-width: 0; } .lnrange b { color: var(--ink); font-variant-numeric: tabular-nums; } .lnrange input { width: 100%; }
+.drag { cursor: grab; touch-action: none; } .drag:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; } .draw { font-size: 11.5px; padding: 1px 6px; border-radius: 4px; background: var(--mid); color: var(--ink); } .draw[data-n="0"] { opacity: .5; } .draw[data-n="2"], .draw[data-n="3"] { background: var(--s1); color: #fff; }
+.lnmove { margin: 20px 0 0; justify-content: space-between; }
+#lnDlg { width: min(1040px, calc(100vw - 16px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--ring); border-radius: 12px; background: var(--surface); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; } #lnDlg::backdrop { background: rgba(0,0,0,.5); } #lnDlg .card { border: 0; padding-top: 0; } #lnTop { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; padding: 10px 12px 6px; background: var(--surface); }
+@media (max-width: 600px) { #lnCard { padding: 14px; } .lnbox { padding: 10px; } }
+#lnTerms { max-width: 760px; font-size: 14px; } #lnTerms dt { font-weight: 600; margin-top: 10px; } #lnTerms dd { margin: 0; color: var(--ink-2); }

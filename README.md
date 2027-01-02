@@ -18,6 +18,7 @@ The class study asks who dies of an overdose. In 2023, people ages 25 to 64 with
 - **How, and where, a link works:** build mediator models (piecework → income → meth use), moderator models (does the link depend on the kind of place?) and both at once, each explained in plain language.
 - **What papers and people talk about:** local news and state subreddits, scored by state and checked against survey and death records.
 - **Case study:** piece-rate pay and drug use, including an animated shuffle test.
+- **Statistics, explained:** 20 short interactive lessons on the methods used here, from rates and intervals to mediators and UMAP. “Explain” links next to each chart open them in place, and `#learn-interval` style links open one directly.
 - **Your own data:** load a CSV with a `fips` column in the browser. Nothing is uploaded.
 
 ## Rebuild it
@@ -53,10 +54,11 @@ The mediator, moderator and text steps are separate:
 .venv/Scripts/python tests/test_class.py            # checks the death counts against a published study
 .venv/Scripts/python tests/test_mediation.py
 .venv/Scripts/python tests/test_moderation.py
+node tests/test_learn.js                             # checks the statistics in the lessons, needs Node
 .venv/Scripts/python gisbuilder/reel.py             # the vertical video in media/ (uses Windows fonts)
 ```
 
-To change only the page, edit `report/` and rerun `build_report.py`. That step still needs the downloads.
+The lessons are in `report/learn.js` and their statistics in `report/learn-math.js`. To change only the page, edit `report/` and rerun `build_report.py`. That step still needs the downloads.
 
 To refresh only the news, Reddit and old-newspaper results, run `text_scores.py` and then `build_report.py text`. It reuses the county data already in `report.html`, so it needs only the text downloads, the county outlines and the two overdose files. The news and Reddit scripts keep finished files, so running them again fetches only what failed.
 

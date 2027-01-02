@@ -1,12 +1,14 @@
 <button class="toggle" id="themeBtn" type="button">Toggle theme</button>
 <h1>County Atlas: work, drugs and health in the United States</h1>
 <p class="lede">Overlay {{layers}} county measures from national surveys, death records and business counts, and test how they relate. Start with who dies of an overdose, by schooling and by job. A second study asks whether places built on factory piece-rate pay have more methamphetamine use today.</p>
+<p class="lnrow"><button class="chipbtn" type="button" data-goto="learn">New to statistics? Try the interactive lessons</button></p>
 <div class="tiles" id="tiles"></div>
 
 <section class="sec" id="class"><h2>Who dies of an overdose is a story about class</h2>
 <div class="card answer" style="margin-top:12px"><p><b>In 2023, working-age Americans without a college degree died of overdoses at {{cg23}} times the rate of graduates. In 2006 it was {{cg06}} times.</b> They were {{cpop}} of people ages 25 to 64 and {{csh}} of the overdose deaths.</p>
 <p>These figures come from every US death certificate from 2006 to 2025, which record each person's schooling and usual job. Unlike the county maps below, they describe people, not places.</p></div>
 
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="ratio">“times the rate”</button> <button class="lnlink" type="button" data-learn="age">adjusting for age</button> <button class="lnlink" type="button" data-learn="places">people and places</button></p>
 <h3 style="margin-top:24px">The gap opened as the drugs got deadlier</h3>
 <p class="desc">Deaths per 100,000 people ages 25 to 64, by schooling. Choose a drug, or compare with other causes of death.</p>
 <div class="bar"><label>Show <select id="clKey"></select></label></div>
@@ -23,6 +25,7 @@
 <p class="read" style="max-width:780px">The lower line puts everyone who became a graduate since 2006 back among those without a degree, as if they were no more at risk than other graduates. The gap still reaches {{cfloor}}-fold in 2023, against {{cg23}} as recorded. <b>So the changing makeup of the group accounts for at most about {{cmost}} of the rise,</b> unless new graduates were safer than the average graduate.</p>
 <p class="read" style="max-width:780px">Three other checks agree. If those without a degree were simply worse off than before, their gap should have widened for other causes too, but for alcohol-caused deaths it was {{calc06}}-fold in 2006 and {{calc23}}-fold in 2023. Among people born in the 1970s, whose share with degrees moved only from {{ccb10}} to {{ccb22}}, the gap grew from {{cc10}}-fold in 2010 to {{cc22}}-fold in 2022. And had both groups kept their 2006 marriage rates, the 2023 gap would be {{cmmar}}-fold.</p>
 
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="mix">when the group itself changes</button></p>
 <h3 style="margin-top:24px">Class divides every racial group</h3>
 <p class="desc">Average yearly overdose deaths per 100,000, ages 25 to 64, 2021 to 2025. Black and white graduates die at similar rates, {{cbba}} and {{cwba}}. Among those who did not finish high school the rates are {{cblo}} and {{cwlo}}.</p>
 <div class="card scroll"><div id="clRace"></div></div>
@@ -41,6 +44,7 @@
 <p class="muted" style="font-size:12.5px"><b>Correction:</b> an earlier version of this page said poorer places do not have many more people with drug problems. It used only the first chart. SAMHSA's regional figures combine survey answers with other local data, so part of their link with income could come from the method. The survey also misses people in prison and many who are homeless.</p>
 <h3 style="margin-top:24px">What goes with the extra deaths in poorer regions</h3>
 <p class="desc">Compared with regions in the same state and with similar age, race and rurality, incomes like the poorest fifth's go with {{cwr}} times the overdose deaths of incomes like the richest fifth's. The bars split that link among things that differ between the regions.</p>
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="credit">sharing credit between causes</button> <button class="lnlink" type="button" data-learn="interval">ranges</button></p>
 <div class="card scroll"><div id="clWhy"></div></div>
 <p class="read" style="max-width:780px">Opioid use disorder taken alone accounts for {{cwoud}} of the link. Its bar is shorter because it overlaps with the other measures and they share the credit. Past prescribing and living alone or divorced matter about as much as drug use now. The number of doctors and therapists and the share uninsured account for none of it. The ranges are wide, so read this as a rough guide and not as exact shares or a ranking. These are links between places, not proof of causes.</p>
 <div class="findings" style="margin-top:12px">
@@ -49,6 +53,7 @@
 </div>
 <h3 style="margin-top:24px">Where poor children could climb, fewer people die of overdoses</h3>
 <p class="desc">{{cmn}} counties, sorted by household income and by how far children from poor families rose. Poor counties where they rose far have {{cmpoor}} overdose deaths per 100,000. Richer counties where they stayed poor have {{cmrich}}.</p>
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="control">holding things constant</button> <button class="lnlink" type="button" data-learn="within">comparing within states</button> <button class="lnlink" type="button" data-learn="interval">95% intervals</button></p>
 <div class="card scroll"><div id="clClimb"></div></div>
 <p class="read" style="max-width:780px">Among counties in the same state with similar age, race and rurality, each 29 places out of 100 up the mobility ranking (one standard deviation) go with {{cmalone}} fewer overdose deaths. With income, college degrees and cross-class friendship held constant too, it is {{cmtog}}, while income itself no longer shows a link: a ratio of {{cminc}}. The link holds after allowing for each county's 1999 overdose rate.</p>
 <p class="muted" style="font-size:12.5px">Upward mobility is the average adult income rank of children born 1978–83 to parents at the 25th percentile, from tax records (Opportunity Atlas). Addiction among those same children could lower their adult incomes, so part of the link may run backward. Low mobility is also more common where more residents are Black.</p>
@@ -64,6 +69,7 @@
 <div class="card answer" style="margin-top:12px"><p><b>Alcohol kills about {{stot25}} Americans a year outright, and its class gap has not moved.</b> People ages 25 to 64 without a college degree died of it at {{sg06}} times the graduate rate in 2006 and {{sg25}} times in 2025. For drug overdoses, that gap went from {{so06}} to {{so25}} times.</p>
 <p>These are deaths where alcohol was the cause itself: liver disease, dependence and poisoning. Crashes, falls, violence and cancers that alcohol contributed to are not counted here.</p></div>
 
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="ratio">“times the rate”</button> <button class="lnlink" type="button" data-learn="age">adjusting for age</button> <button class="lnlink" type="button" data-learn="shrink">county alcohol estimates</button></p>
 <h3 style="margin-top:24px">Who dies, substance by substance</h3>
 <p class="desc">Deaths per 100,000 people ages 25 to 64, by schooling. One overdose death can involve several drugs, so it can appear under more than one.</p>
 <div class="bar"><label>Show <select id="sbKey"></select></label></div>
@@ -97,6 +103,7 @@
 <section class="sec"><h2>Does piece-rate work go with amphetamine use?</h2>
 <div class="card answer" style="margin-top:12px"><p><b>At the county level, there is little sign of it.</b> Counties with more piece-rate factory jobs in 1980 do have somewhat more meth-type stimulant deaths today. That gap nearly disappears once counties are compared with others in the same state.</p>
 <p>This does not rule out an effect on individual workers. A study that followed the same people over time found <a href="https://repec.iza.org/dp14205.pdf">more alcohol and drug use among those on performance pay</a>. County averages can easily miss that.</p></div>
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="ratio">what a ratio means</button> <button class="lnlink" type="button" data-learn="cover">95% intervals</button> <button class="lnlink" type="button" data-learn="places">places are not people</button></p>
 <div class="findings" style="margin-top:12px">
 <div class="card finding"><b>The first look is suggestive</b>With rurality, age, race and other factory jobs held constant, each extra 10 points of piece-rate jobs goes with a higher stimulant death rate: a ratio of {{place}}.</div>
 <div class="card finding"><b>Within states, it fades</b>Comparing only counties in the same state, the ratio is {{main}}. A ratio of 1 means no link.</div>
@@ -113,6 +120,7 @@
 
 <section class="sec" id="atlas"><h2>The atlas</h2>
 <p class="desc">Pick a measure, and add a second to see where both are high. Hover for values, and click a county for its profile. The tour takes about a minute.</p>
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="rate">why small counties jump around</button> <button class="lnlink" type="button" data-learn="shrink">modelled estimates</button> <button class="lnlink" type="button" data-learn="umap">the similarity map</button></p>
 <div class="bar"><button class="chipbtn go" type="button" id="btnTour">Take the tour</button><label>Timeline <select id="selYear"><option value="od">Overdose deaths, 1999–2024</option><option value="un">Unemployment, 2000–2023</option><option value="inc">Real household income, 2005–2023</option><option value="hv">Real home values, 2000–2024</option><option value="vote">Presidential vote, 1868–2024</option></select></label><button class="chipbtn" type="button" id="btnPlay">▶ Play the years</button><button class="chipbtn" type="button" id="btnTypes" aria-pressed="false">Color by county group</button><input type="range" id="yearRange" min="0" step="0.01" value="0" aria-label="Year" hidden></div>
 <div class="bar"><label>Show <select id="selA"></select></label><label>with <select id="selB"></select></label><button class="chipbtn" type="button" id="btnSwap">Swap</button><label>Find <input type="search" id="find" list="counties" placeholder="Harlan County, Kentucky" autocomplete="off"></label><datalist id="counties"></datalist></div>
 <div class="bar" role="group" aria-label="Arrangement"><button class="chipbtn" type="button" data-arr="map">Map</button><button class="chipbtn" type="button" data-arr="bubbles">Bubbles by population</button><button class="chipbtn" type="button" data-arr="types">By similarity (UMAP)</button></div>
@@ -127,6 +135,7 @@
 
 <section class="sec" id="lab"><h2>Correlation lab</h2>
 <p class="desc">Each dot is a county. Choose any two measures, then hold other factors constant and watch whether the link survives.</p>
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="rank">rank correlation</button> <button class="lnlink" type="button" data-learn="control">holding constant</button> <button class="lnlink" type="button" data-learn="within">within states</button> <button class="lnlink" type="button" data-learn="interval">95% intervals</button></p>
 <div class="bar"><label>Across <select id="labX"></select></label><label>Up <select id="labY"></select></label><button class="chipbtn" type="button" id="labSwap">Swap</button><button class="chipbtn" type="button" id="labMap">Show both on the map</button></div>
 <div class="bar" role="group" aria-label="Hold constant"><span class="muted" style="font-size:13px">Hold constant:</span><span id="labCtl" class="bar" style="margin:0"></span></div>
 <div class="labgrid"><div class="card"><canvas id="scatter" style="width:100%;display:block" role="img" aria-label="Scatter plot of the two chosen measures. The result is stated in the text below."></canvas><p class="read" id="labRead" aria-live="polite"></p></div>
@@ -140,10 +149,12 @@
 <p class="muted" style="font-size:12.5px;margin-top:8px">The dashed bar is an assumption: no figure was found for women's wear and other sewn goods, so it was set close to menswear. It supplies {{assumed}} of the piece-rate jobs. Leaving it out gives a within-state ratio of {{doc}}.</p>
 <h3 style="margin-top:24px">The link, one step at a time</h3>
 <p class="desc">Each row adds a control to the row above. Dots right of 1 mean more deaths or use where piece-rate jobs were more common. Bars are 95% intervals.</p>
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="ratio">ratios</button> <button class="lnlink" type="button" data-learn="control">adding controls</button> <button class="lnlink" type="button" data-learn="within">within states</button> <button class="lnlink" type="button" data-learn="cover">95% intervals</button> <button class="lnlink" type="button" data-learn="counts">the death model</button></p>
 <div class="card scroll"><div id="steps"></div></div>
 <p class="muted" style="font-size:12.5px;margin-top:8px">The last row also adjusts for today's poverty, income, education and employment. Factory decline may have caused some of those, so that row could hide a real effect.</p>
 <h3 style="margin-top:24px">The shuffle machine</h3>
 <p class="desc">Is it the piece rates, or just having certain factories? Each ball deals the pay table out to the wrong industries at random and runs the main model again. If piece rates mattered, the real table should beat most of the balls.</p>
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="shuffle">the shuffle test</button></p>
 <div class="bar"><button class="chipbtn" type="button" id="shuf1">Drop one</button><button class="chipbtn go" type="button" id="shuf200">Drop 200</button><button class="chipbtn" type="button" id="shuf0">Start over</button></div>
 <div class="card"><canvas id="shuffle" style="width:100%;display:block" role="img" aria-label="Pile of shuffled results compared with the real pay table"></canvas><p class="read" id="shufRead" aria-live="polite"></p></div>
 <div style="margin-top:24px"><div><h3>More piecework, more deaths?</h3><div class="card scroll"><div id="dose"></div></div><p class="muted" style="font-size:12.5px;margin-top:8px">Counties grouped by the share of 1980 jobs on piece rates. A real effect should climb steadily.</p></div>
@@ -153,12 +164,14 @@
 
 <section class="sec" id="split"><h2>Split the country in two</h2>
 <p class="desc">Take the fifth of counties that score lowest on any measure and the fifth that score highest, then follow their overdose deaths since 1999. If the gap was there from the start, later events did not create it.</p>
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="places">places are not people</button> <button class="lnlink" type="button" data-learn="within">within states</button></p>
 <div class="bar" id="splitPre" role="group" aria-label="Examples"><button class="chipbtn" type="button" data-k="ec">Friendship across class</button><button class="chipbtn" type="button" data-k="unshock">Recession job losses</button><button class="chipbtn" type="button" data-k="inc05">Income in 2005</button><button class="chipbtn" type="button" data-k="piece80">Piecework in 1980</button><button class="chipbtn" type="button" data-k="ba">College degrees</button><button class="chipbtn" type="button" data-k="pres24">Presidential vote 2024</button></div>
 <div class="bar"><label>Split by <select id="splitKey"></select></label><button class="chipbtn" type="button" id="splitIn" aria-pressed="false">Compare within states</button></div>
 <div class="card"><div id="splitPlot"></div><p class="read" id="splitRead" aria-live="polite"></p><p class="muted" style="font-size:12.5px">Overdose deaths per 100,000 people, all drugs, weighted by population. Dotted: no county figures for 2017–18. Before 2017 the CDC file is smoothed and stops at 30, so the two parts are not strictly comparable.</p></div></section>
 
 <section class="sec" id="med"><h2>How, and where, does a link work?</h2>
 <p class="desc">A correlation says two things go together. These models ask the next questions: does the link run <b>through</b> something else, and does it <b>depend</b> on the kind of place? Red raises the next step, blue lowers it, and wider arrows are stronger.</p>
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="mediator">mediators</button> <button class="lnlink" type="button" data-learn="moderator">moderators</button> <button class="lnlink" type="button" data-learn="interval">intervals</button> <button class="lnlink" type="button" data-learn="many">testing many things</button></p>
 <div class="bar" id="medMode" role="group" aria-label="Kind of model"><button class="chipbtn" type="button" data-m="med" aria-pressed="true">Through what? (mediator)</button><button class="chipbtn" type="button" data-m="mod" aria-pressed="false">Where? (moderator)</button><button class="chipbtn" type="button" data-m="both" aria-pressed="false">Both at once</button></div>
 <p class="read" id="medHow" style="max-width:760px;margin:4px 0 14px"></p>
 <div class="bar" id="medPre" role="group" aria-label="Examples"></div>
@@ -174,6 +187,7 @@
 
 <section class="sec" id="talk"><h2>What papers and people talk about</h2>
 <p class="desc">{{newsn}} local news stories (2016–2025) and {{redditn}} post titles from the 51 state subreddits (2019–2025), sampled at random. Each square is a state. Click one to see what sets it apart. A measure is listed only if two halves of the sample rank the states in a similar order.</p>
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="half">splitting in half</button> <button class="lnlink" type="button" data-learn="rank">rank correlation</button></p>
 <div class="bar"><span class="bar" id="talkSrc" role="group" aria-label="Source" style="margin:0"><button class="chipbtn" type="button" data-s="news" aria-pressed="true">Local news</button><button class="chipbtn" type="button" data-s="reddit" aria-pressed="false">Subreddits</button></span><label>Show <select id="talkKey"></select></label></div>
 <div class="labgrid"><div class="card"><div id="talkMap"></div><div class="legend" id="talkLeg"></div></div><div class="card" id="talkCard" aria-live="polite"></div></div>
 <div class="labgrid" style="margin-top:12px"><div class="card scroll"><h3>Does the talk match the records?</h3><div class="bar" style="margin:4px 0"><label>Compare with <select id="talkVs"></select></label></div><div id="talkDots"></div><p class="read" id="talkRead"></p></div><div class="card scroll"><h3>Which drug makes the news, year by year</h3><p class="muted" style="font-size:12.5px">Mentions per 1,000 headlines or titles, all states together. News starts in 2020, when headlines became available. The subreddit archive has no files from September 2022 to November 2023.</p><div id="talkYears"></div></div></div>
@@ -182,6 +196,7 @@
 
 <section class="sec"><h2>Five kinds of county</h2>
 <p class="desc">Counties grouped by work, income, schooling and population. Drug use and health were left out, so the differences shown in the last line of each card are not built in. Arrows mark what sets each group apart.</p>
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="groups">how the groups were made</button> <button class="lnlink" type="button" data-learn="umap">the similarity map</button></p>
 <div class="profiles" id="types"></div></section>
 
 <section class="sec"><h2>Guess the map</h2>
@@ -191,8 +206,20 @@
 
 <section class="sec"><h2>Everything against everything</h2>
 <p class="desc">Red pairs rise together, blue pairs move in opposite directions. Click a square to open that pair in the lab.</p>
+<p class="lnrow"><span>Explain:</span> <button class="lnlink" type="button" data-learn="rank">rank correlation</button> <button class="lnlink" type="button" data-learn="many">testing many pairs</button></p>
 <div class="legend"><span>−0.7</span><span class="grad" id="matGrad"></span><span>+0.7</span><span class="muted">rank correlation, unadjusted</span></div>
 <div class="card scroll" id="matrixWrap"><canvas id="matrix" style="cursor:pointer" role="img" aria-label="Grid of rank correlations between all measures. The lab above gives each value as text."></canvas></div></section>
+
+<section class="sec" id="learn"><h2>Statistics, explained</h2>
+<p class="desc">{{lessons}} short lessons on every method used on this page. Each has an example to play with, the page's own numbers, and a question. “Explain” links elsewhere on the page open the same lessons.</p>
+<div id="lnHold"><div class="card" id="lnCard"><div class="lnbar"><label><span class="sr">Lesson</span><select id="lnPick"></select></label><span class="muted" id="lnCount"></span></div>
+<div class="lngrid"><nav id="lnNav" aria-label="Lessons"></nav><div>
+<h3 id="lnTitle" tabindex="-1"></h3><p id="lnIdea"></p>
+<div class="lnbox"><span class="chip" id="lnTag"></span><div class="bar" id="lnCtl"></div><div id="lnFig"></div><div class="legend" id="lnKey"></div><p class="read" id="lnSay" aria-live="polite"></p></div>
+<h4>Try this</h4><ul id="lnTry"></ul><div id="lnBody"></div><div id="lnQuiz"></div>
+<div class="bar lnmove"><button class="chipbtn" type="button" id="lnPrev">Previous</button><button class="chipbtn go" type="button" id="lnNext">Next lesson</button></div></div></div></div></div>
+<dialog id="lnDlg" aria-labelledby="lnTitle"><div id="lnTop"><button class="chipbtn" type="button" id="lnClose">Close</button></div><div id="lnSlot"></div></dialog>
+<details><summary>Short definitions of other terms</summary><dl id="lnTerms"></dl></details></section>
 
 <section class="sec"><h2>Method and limitations</h2><div class="card method"><ul>
 <li><b>Exposure.</b> Incentive-pay shares come from <a href="https://www.bls.gov/opub/mlr/1982/05/art3full.pdf">Carlson, Monthly Labor Review, May 1982</a>, plus a <a href="https://fraser.stlouisfed.org/title/industry-wage-survey-men-s-boys-shirts-4611/industry-wage-survey-men-s-shirts-separate-trousers-may-1978-499535">1978 survey of trouser plants</a>. National shares were applied to every county, so real differences between plants are missed. This kind of error tends to pull results toward "no link".</li>

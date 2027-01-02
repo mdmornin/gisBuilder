@@ -95,7 +95,7 @@ def text_only():
 if __name__ == "__main__":
     from findings import fill
     D = text_only() if "text" in sys.argv[1:] else pack(); D["class"] = json.loads(read("data/class.json")); D["substances"] = json.loads(read("data/substances.json")); body = fill(read("report/body.html"), D)
-    js = "".join(read(f"report/{n}.js") for n in ("core", "atlas", "lab", "split", "mediate", "talk", "story", "class", "substances", "game", "main")).replace("/*__DATA__*/null", json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
+    js = "".join(read(f"report/{n}.js") for n in ("core", "atlas", "lab", "split", "mediate", "talk", "story", "class", "substances", "game", "learn-math", "learn", "main")).replace("/*__DATA__*/null", json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     html = f"""<!doctype html>
 <html lang="en">
 <head>
